@@ -1,153 +1,58 @@
 {
-  "checkedAt": "2026-12-02T07:39:40.951Z",
-  "project": "D:\\项目演示\\lijing-ai-classroom-v4",
-  "publicUrl": "https://yangsongbaofu-dot.github.io/lijing-ai-classroom-v4/",
-  "anonymousHttp": [
+  "edition": "V5.0",
+  "published": "2026-12-02",
+  "publicUrl": "https://yangsongbaofu-dot.github.io/lijing-ai-classroom-v5/",
+  "releaseUrl": "https://github.com/yangsongbaofu-dot/lijing-ai-classroom-v5/releases/tag/v5.0.0",
+  "files": [
     {
-      "path": "D:\\项目演示\\lijing-ai-classroom-v4\\index.html",
-      "bytes": 673594,
-      "sha256": "4e2ef92207f14c80d8c47749c6e221dc32d4f106076865bb5ce4888f4d6d81e7",
-      "url": "https://yangsongbaofu-dot.github.io/lijing-ai-classroom-v4/",
-      "status": 200,
-      "matchesLocal": true,
-      "authorizationSent": false
+      "path": "index.html",
+      "bytes": 743364,
+      "sha256": "d035596f687348f6bb490e5821466963d7d0f9c485df21167902cf01896b50f7"
     },
     {
-      "path": "D:\\项目演示\\lijing-ai-classroom-v4\\presenter-guide.md",
-      "bytes": 12126,
-      "sha256": "a331c18f3b1727079ae61b04a4f80505a871d1d2329774cba193d3400344c186",
-      "url": "https://github.com/yangsongbaofu-dot/lijing-ai-classroom-v4/releases/download/v4.0.0/presenter-guide.md",
-      "status": 200,
-      "matchesLocal": true,
-      "authorizationSent": false
+      "path": "presenter-guide.md",
+      "bytes": 11435,
+      "sha256": "1d9cb7e4cc528a4bb429361cbb7a0cce08171fe68790f4a749d445b8abd0166e"
     },
     {
-      "path": "D:\\项目演示\\lijing-ai-classroom-v4\\independent-review.md",
-      "bytes": 3177,
-      "sha256": "b16e7f76df35948fe39ad88b2e3a7e7f706fdbc98de2840c072c1948692e6ee2",
-      "url": "https://github.com/yangsongbaofu-dot/lijing-ai-classroom-v4/releases/download/v4.0.0/independent-review.md",
-      "status": 200,
-      "matchesLocal": true,
-      "authorizationSent": false
+      "path": "independent-review.md",
+      "bytes": 4650,
+      "sha256": "86d1c6124477057cfd07f9f49af5b0ea008bcb194b6795e99238780fef6cfc62"
     },
     {
-      "path": "D:\\项目演示\\lijing-ai-classroom-v4\\evidence\\recordings\\01-ai-universe.mp4",
-      "bytes": 1578747,
-      "sha256": "426c3ed4883c53ac4712c1c69b7dd411b48b5a23752b66268aefa78ec5a76115",
-      "url": "https://github.com/yangsongbaofu-dot/lijing-ai-classroom-v4/releases/download/v4.0.0/01-ai-universe.mp4",
-      "status": 200,
-      "matchesLocal": true,
-      "authorizationSent": false
+      "path": "docs/resource-audit.md",
+      "bytes": 9062,
+      "sha256": "72f4f19ade4322bedc9e61099a98c15cc2db4f20b58cf21348bdbff88a34c14d"
     },
     {
-      "path": "D:\\项目演示\\lijing-ai-classroom-v4\\evidence\\recordings\\02-prompt-lab.mp4",
-      "bytes": 741733,
-      "sha256": "e5bb511747ffd166a802aaab75af6ca96badbaf27b672575c2c6fca9c2d5fd3c",
-      "url": "https://github.com/yangsongbaofu-dot/lijing-ai-classroom-v4/releases/download/v4.0.0/02-prompt-lab.mp4",
-      "status": 200,
-      "matchesLocal": true,
-      "authorizationSent": false
+      "path": "docs/skill-agent-execution.md",
+      "bytes": 3697,
+      "sha256": "dbf7fc9a3c80cb2117f6866a7dbe144291999ffde0fd10cf4841f542ae5d78a1"
     },
     {
-      "path": "D:\\项目演示\\lijing-ai-classroom-v4\\evidence\\recordings\\03-multi-agent.mp4",
-      "bytes": 619415,
-      "sha256": "d5628358f2e3a9efc7b7966f3742cd7ed59fbb8d88986ff55bb9a4169d332f91",
-      "url": "https://github.com/yangsongbaofu-dot/lijing-ai-classroom-v4/releases/download/v4.0.0/03-multi-agent.mp4",
-      "status": 200,
-      "matchesLocal": true,
-      "authorizationSent": false
-    }
-  ],
-  "browser": {
-    "newContext": true,
-    "cookiesBeforeNavigation": 0,
-    "authStateLoaded": false,
-    "status": 200,
-    "title": "丽景社区 · AI 实战公开课 V4.0",
-    "url": "https://yangsongbaofu-dot.github.io/lijing-ai-classroom-v4/",
-    "mediaElements": 0
-  },
-  "media": [
-    {
-      "path": "D:\\项目演示\\lijing-ai-classroom-v4\\evidence\\recordings\\01-ai-universe.mp4",
-      "codec": "h264",
-      "width": 1440,
-      "height": 900,
-      "audioTracks": 0,
-      "duration": 11.88
+      "path": "src/scenes/agent-replay.json",
+      "bytes": 10855,
+      "sha256": "eee42f9dd302feff75771951b96dc89682e3d2482cf29a22e511ec396957d9a6"
     },
     {
-      "path": "D:\\项目演示\\lijing-ai-classroom-v4\\evidence\\recordings\\02-prompt-lab.mp4",
-      "codec": "h264",
-      "width": 1440,
-      "height": 900,
-      "audioTracks": 0,
-      "duration": 12.32
+      "path": "src/scenes/prompt-samples.json",
+      "bytes": 3107,
+      "sha256": "99defcfc168acfd99829773e457bdf106c15b4a379bd2775cd5f8e44ac8e186f"
     },
     {
-      "path": "D:\\项目演示\\lijing-ai-classroom-v4\\evidence\\recordings\\03-multi-agent.mp4",
-      "codec": "h264",
-      "width": 1440,
-      "height": 900,
-      "audioTracks": 0,
-      "duration": 18.32
-    }
-  ],
-  "sourceInventory": [
-    {
-      "path": "src/base.css",
-      "bytes": 6084,
-      "sha256": "68c367c9c30d7019e43b0fdbc72e1789a52608fd09352fdaa9989d6ab37bae80"
+      "path": "evidence/recordings/01-ai-universe.mp4",
+      "bytes": 1265327,
+      "sha256": "e721e41763c01693f228d8d9aa8f8fad183cd03b4a616a72c46d5c07b5ffee56"
     },
     {
-      "path": "src/course.css",
-      "bytes": 9022,
-      "sha256": "dfcdb13091c1da799af0b4b56b16e495bf5298ffb073cb20e3dc10c95369a741"
+      "path": "evidence/recordings/02-prompt-lab.mp4",
+      "bytes": 1007090,
+      "sha256": "babd36f59d4e4b2dc4be1868f037bdeb135a54e0c7414469e9a4bebbbb96a91e"
     },
     {
-      "path": "src/course.js",
-      "bytes": 12200,
-      "sha256": "191f9c2c1e1a18f6ba74a489c01ae6187aefe6b13a03873b72c89060350b2c59"
-    },
-    {
-      "path": "src/prototype.js",
-      "bytes": 761,
-      "sha256": "cc3c873ef1c3534cb04e6eaeac364abd1a615e28defca74cb74d50a69b61feb3"
-    },
-    {
-      "path": "src/scenes/agents.css",
-      "bytes": 12332,
-      "sha256": "50f913f37d040555a04af4cd5c5274755bba7d107882e8feadaeaa4d907674a0"
-    },
-    {
-      "path": "src/scenes/agents.js",
-      "bytes": 14482,
-      "sha256": "7d5d3df16df95bd6913d81e49634ef03b1110b6484380764efbd46bb04562fad"
-    },
-    {
-      "path": "src/scenes/prompt.css",
-      "bytes": 9245,
-      "sha256": "23bdc551ae04e672c1e98fceb2ff845ef630bef4c95d931b164d1818f12b328f"
-    },
-    {
-      "path": "src/scenes/prompt.js",
-      "bytes": 17598,
-      "sha256": "7a655302e1b68b0ea001e03cca651065c300ccdf4aaccf61656e52779667904d"
-    },
-    {
-      "path": "src/scenes/universe.css",
-      "bytes": 7946,
-      "sha256": "b596ef1a6958f3033b064002b46ee2944d14e34f2cbe03e888feac41cdf84b9f"
-    },
-    {
-      "path": "src/scenes/universe.js",
-      "bytes": 27065,
-      "sha256": "662a97b410ab3d21bbfd995e94a5e1a1960a90cb3122a0199e1e43229b244a7e"
-    },
-    {
-      "path": "src/shell.js",
-      "bytes": 7083,
-      "sha256": "9a1404c5f00a5e71149d2ae9ca5a11804a8afb7633be597a8bd2e9deb1dee49b"
+      "path": "evidence/recordings/03-multi-agent.mp4",
+      "bytes": 822396,
+      "sha256": "8d681dcaea342499dba06e953301dcecc6a2b3372b332052171e14bed5382ee5"
     }
   ]
 }

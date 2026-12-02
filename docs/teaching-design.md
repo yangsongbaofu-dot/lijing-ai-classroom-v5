@@ -60,4 +60,3 @@
 可被兼容宿主发现的 Agent Skill 使用目录和带元数据的 SKILL.md，可附脚本、参考资料和素材。第 7 页的工作包模板以复用教学为目标，界面的小实验运行可观察的场地核查规则。 [Agent Skills 开放规范](https://github.com/agentskills/agentskills/blob/83021e2be457a9b6679148719c1f6074f0ad975e/docs/specification.mdx)
 
 LangGraph 的 interrupt 向调用方暴露审批信息，靠检查点和运行编号恢复对应执行，再用 Command 传回人作出的决定。课堂用它解释审批如何与模型调用分开。实际调用须由具体运行事件与产物验证。 [LangGraph，中断和恢复](https://docs.langchain.com/oss/python/langgraph/interrupts)
-
