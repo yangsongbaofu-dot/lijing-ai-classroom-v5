@@ -1,13 +1,13 @@
 :root {
   color-scheme: dark;
-  font-family: Inter, "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
-  --ink: #0b1822;
-  --panel: #112332;
-  --text: #edf4f0;
-  --muted: #a9bdc6;
-  --mint: #8de0cb;
-  --amber: #ffc47c;
-  --line: #29424e;
+  font-family: Inter, "DengXian", "Microsoft YaHei UI", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  --ink: #102630;
+  --panel: #152f3a;
+  --text: #f5f1e7;
+  --muted: #bfd0d5;
+  --mint: #a5e5cf;
+  --amber: #ffd394;
+  --line: #355461;
   --mono: "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
   color: var(--text);
   background: var(--ink);

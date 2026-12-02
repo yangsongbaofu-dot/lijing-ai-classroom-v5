@@ -1,0 +1,42 @@
+[
+  {
+    "id": "brief",
+    "violations": []
+  },
+  {
+    "id": "choose",
+    "violations": []
+  },
+  {
+    "id": "universe",
+    "violations": []
+  },
+  {
+    "id": "prompt-basics",
+    "violations": []
+  },
+  {
+    "id": "prompt",
+    "violations": []
+  },
+  {
+    "id": "factcheck",
+    "violations": []
+  },
+  {
+    "id": "skill",
+    "violations": []
+  },
+  {
+    "id": "agents",
+    "violations": []
+  },
+  {
+    "id": "release",
+    "violations": []
+  },
+  {
+    "id": "recap",
+    "violations": []
+  }
+]

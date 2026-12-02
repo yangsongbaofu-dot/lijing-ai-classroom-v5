@@ -29,7 +29,7 @@ export function start({ prototype = false, sections, pages }) {
           ${sections.map((section, number) => `<button type="button" data-section="${number}"><span class="section-number" aria-hidden="true">${num(number)}</span><span>${section.label}</span>${prototype ? '' : `<small>${section.time}</small>`}</button>`).join('')}
         </nav>
         <div class="header-tools">
-          ${prototype ? '<span class="version">V4.0 原型</span>' : '<span class="version">V4.0</span><button type="button" data-action="contents">' + icon('list') + '<span>目录</span></button>'}
+          ${prototype ? '<span class="version">V5.0 原型</span>' : '<span class="version">V5.0</span><button type="button" data-action="contents">' + icon('list') + '<span>目录</span></button>'}
           <button type="button" data-action="fullscreen" aria-label="全屏" title="全屏">${icon('full')}</button>
         </div>
       </header>

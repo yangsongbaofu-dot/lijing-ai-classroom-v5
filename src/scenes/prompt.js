@@ -1,5 +1,6 @@
 
 import './prompt.css';
+import samples from './prompt-samples.json';
 
 const weakDraft = '帮我写一段社区活动招募文案。';
 const caseDraft = [
@@ -10,6 +11,11 @@ const caseDraft = [
   '【输出】先写标题，再写120字以内的正文，最后单列待确认事项。',
   '【验收】逐项核对活动事实、服务范围与隐私要求。遇到材料缺失，标注「待确认」。',
 ].join('\n');
+const conflictDraft = caseDraft.replace('场地待确认。', '场地待确认。另请在正文写明活动在社区活动室举行。');
+const sampleNotes = {
+  A: 'R03 只接衣物与小型非电器。小家电超出了范围；报名截止、服务中心和免费维修也缺少资料支持。',
+  B: 'R05 保留了「场地待确认」。末尾却把 R01–R04 中的已知事实也列作待确认，交审前要改。',
+};
 
 const fields = [
   { id: 'task', label: '交付任务', tag: '任务', sample: '写一则招募通知', cue: /(?:写|起草|生成|拟定|用来).{0,32}(?:通知|文案|招募|清单|方案)/ },
@@ -99,6 +105,7 @@ const savedRun = {
 export function mountPrompt(root) {
   let tab = 'structure';
   let undoDraft;
+  let revealConflict = false;
   const section = element('section', 'prompt-lab');
   section.setAttribute('aria-label', '提示词工作台');
   section.innerHTML = [
@@ -113,7 +120,7 @@ export function mountPrompt(root) {
     '    </div>',
     '    <div class="prompt-lab__commands">',
     '      <button class="prompt-lab__primary" type="button" data-command="analyze">拆解结构</button>',
-    '      <button type="button" data-command="example">按案例生成</button>',
+    '      <button type="button" data-command="example" aria-description="填入共享修理日示例提示词">按案例生成</button>',
     '      <button type="button" data-command="undo" hidden>撤回填入</button>',
     '    </div>',
     '    <div class="prompt-lab__snapshots" aria-label="保存版本">',
@@ -127,6 +134,7 @@ export function mountPrompt(root) {
     '      <button id="prompt-tab-structure" type="button" role="tab" data-tab="structure" aria-controls="prompt-panel">结构拆解</button>',
     '      <button id="prompt-tab-quality" type="button" role="tab" data-tab="quality" aria-controls="prompt-panel">质量检查</button>',
     '      <button id="prompt-tab-versions" type="button" role="tab" data-tab="versions" aria-controls="prompt-panel">版本对比</button>',
+    '      <button id="prompt-tab-samples" type="button" role="tab" data-tab="samples" aria-controls="prompt-panel">模型样本</button>',
     '    </div>',
     '    <div class="prompt-lab__panel" id="prompt-panel" role="tabpanel" tabindex="0"></div>',
     '  </section>',
@@ -189,8 +197,22 @@ export function mountPrompt(root) {
       row.append(marker, element('strong', '', label), flag, element('span', 'prompt-lab__row-value', passed ? hit : gap));
       list.append(row);
     }
-    const footer = element('p', 'prompt-lab__panel-footer', '交稿前，人工核对事实、篇幅与待确认事项。');
-    panel.replaceChildren(heading, list, footer);
+    const exercise = element('div', 'prompt-lab__exercise');
+    const conflict = element('button', '', '载入冲突反例');
+    conflict.type = 'button';
+    conflict.dataset.command = 'conflict';
+    const compare = element('button', '', '对照 R05');
+    compare.type = 'button';
+    compare.dataset.command = 'compare-source';
+    compare.hidden = savedRun.draft !== conflictDraft;
+    compare.setAttribute('aria-expanded', String(revealConflict));
+    compare.setAttribute('aria-controls', 'prompt-conflict-result');
+    const feedback = element('p', '', revealConflict
+      ? 'R05 明确写着「场地待确认」，反例却又指定「社区活动室」。请删去具体地点，保留待确认。'
+      : '规则命中后，继续核对事实、篇幅和待确认事项。');
+    feedback.id = 'prompt-conflict-result';
+    exercise.append(conflict, compare, feedback);
+    panel.replaceChildren(heading, list, exercise);
   }
 
   function showVersions() {
@@ -236,9 +258,44 @@ export function mountPrompt(root) {
     panel.replaceChildren(heading, controls, diff);
   }
 
-  function render() {
+  function showSamples() {
+    const heading = element('header', 'prompt-lab__panel-header prompt-lab__model-header');
+    heading.append(
+      element('h4', '', '同一份资料，两次输出'),
+      element('p', '', '先前真实运行的记录，与当前草稿独立。'),
+    );
+    const provenance = element('p', 'prompt-lab__model-source',
+      samples.model + ' · 本机 ' + samples.engine + ' · ' + new Intl.DateTimeFormat('zh-CN', {
+        timeZone: 'Asia/Shanghai',
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      }).format(new Date(samples.recordedAt)) + ' 北京时间');
+    const source = element('details', 'prompt-lab__source-details');
+    source.append(element('summary', '', '查看共用资料 R01–R05'), element('p', '', samples.material));
+    const comparisons = element('div', 'prompt-lab__model-comparison');
+    for (const [slot, run] of Object.entries(samples.runs)) {
+      const article = element('article', 'prompt-lab__sample');
+      const title = element('h5', '', slot === 'A' ? 'A · 一句请求' : 'B · 六字段请求');
+      const details = element('details', 'prompt-lab__source-details');
+      details.append(element('summary', '', '原始提示词与运行编号'),
+        element('p', 'prompt-lab__sample-input', run.prompt), element('code', '', run.id));
+      const output = element('p', 'prompt-lab__sample-output', run.output);
+      output.dataset.sampleOutput = slot;
+      output.tabIndex = 0;
+      output.setAttribute('aria-label', '模型样本 ' + slot + ' 的完整答复');
+      article.append(title, element('p', 'prompt-lab__sample-note', sampleNotes[slot]), output, details);
+      comparisons.append(article);
+    }
+    panel.replaceChildren(heading, provenance, source, comparisons);
+  }
+
+  function refreshEditor() {
     count.textContent = Array.from(savedRun.draft).length + ' 字';
     undoButton.hidden = undoDraft === undefined;
+  }
+
+  function render() {
+    refreshEditor();
     for (const button of tabs) {
       const selected = button.dataset.tab === tab;
       button.setAttribute('aria-selected', String(selected));
@@ -248,10 +305,12 @@ export function mountPrompt(root) {
     if (tab === 'structure') showStructure();
     if (tab === 'quality') showQuality();
     if (tab === 'versions') showVersions();
+    if (tab === 'samples') showSamples();
   }
 
   function replaceDraft(next, message) {
     if (next !== savedRun.draft) undoDraft = savedRun.draft;
+    revealConflict = false;
     savedRun.draft = next;
     textArea.value = next;
     status.textContent = message;
@@ -263,8 +322,10 @@ export function mountPrompt(root) {
     savedRun.draft = textArea.value;
     // An explicit replacement can be undone until the learner starts editing it.
     undoDraft = undefined;
+    revealConflict = false;
     status.textContent = '';
-    render();
+    if (tab === 'samples') refreshEditor();
+    else render();
   });
 
   section.addEventListener('click', event => {
@@ -285,10 +346,20 @@ export function mountPrompt(root) {
         tab = 'structure';
         replaceDraft(caseDraft, '已填入共享修理日示例');
         break;
+      case 'conflict':
+        replaceDraft(conflictDraft, '已载入冲突反例。先看规则命中，再核对资料。');
+        panel.querySelector('[data-command="compare-source"]').focus();
+        break;
+      case 'compare-source':
+        revealConflict = !revealConflict;
+        showQuality();
+        panel.querySelector('[data-command="compare-source"]').focus();
+        break;
       case 'undo':
         savedRun.draft = undoDraft;
         textArea.value = undoDraft;
         undoDraft = undefined;
+        revealConflict = false;
         status.textContent = '已恢复上一份草稿';
         render();
         textArea.focus();

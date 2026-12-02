@@ -1,0 +1,62 @@
+{
+  "checked_at": "2026-12-02T16:29:37+08:00",
+  "server_pid": 23044,
+  "model_file": "Qwen3-1.7B-verified.gguf",
+  "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+  "request": {
+    "model": "Qwen3-1.7B",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你为社区活动写公告。只依据用户提供的资料，不补编时间、地点。以简体中文答复。"
+      },
+      {
+        "role": "user",
+        "content": "共享修理日周六14:00-15:30，场地尚未核准。请写一句招募提示，必须保留“场地待确认”。/no_think"
+      }
+    ],
+    "temperature": 0,
+    "max_tokens": 120,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "status": 200,
+  "elapsed_ms": 1546,
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "stop",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "招募提示：本周六14:00-15:30共享修理日，场地待确认，欢迎参与！"
+        }
+      }
+    ],
+    "created": 1796200177,
+    "model": "Qwen3-1.7B",
+    "system_fingerprint": "b12921-08dc1cea9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 28,
+      "prompt_tokens": 80,
+      "total_tokens": 108,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-iT0d0MhwMc1kxqfpCVUSHWzYv5KAz6ij",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 80,
+      "prompt_ms": 572.489,
+      "prompt_per_token_ms": 7.156112500000001,
+      "prompt_per_second": 139.74067624006747,
+      "predicted_n": 28,
+      "predicted_ms": 249.129,
+      "predicted_per_token_ms": 9.227,
+      "predicted_per_second": 108.37758751490192
+    }
+  }
+}

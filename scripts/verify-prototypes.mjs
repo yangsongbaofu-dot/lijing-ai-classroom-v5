@@ -4,7 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 
-const out = 'evidence/prototypes';
+const out = 'test-output/v5-prototypes';
 const url = pathToFileURL(resolve('dist/prototypes.html')).href;
 const args = ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'];
 const browser = await chromium.launch({ args });
@@ -63,28 +63,18 @@ try {
   await page.close();
 
   page = await open(1440, 900, 'agents');
+  const agent = page.locator('.agents');
+  await page.getByText('真实运行记录回放', {exact: true}).waitFor();
   const step = page.getByRole('button', {name: '单步推进'});
-  await step.click();
-  await step.click();
-  check(await page.locator('.agents-node').filter({hasText: '执行中'}).count() === 2, '协作演练同时启动研究和创作');
-  await snap(page, '06-agents-parallel');
-  await step.click();
-  check((await page.locator('[data-agent-node="review"]').textContent()).includes('待依赖'), '协作演练审核等待两项依赖');
-  await step.click();
-  await step.click();
-  check((await page.locator('[data-agent-node="review"]').textContent()).includes('核验未通过'), '协作演练先拦下写错场地的初稿');
-  check(await page.getByRole('button', {name: '批准演练稿'}).isDisabled(), '协作演练在审核失败时锁住批准');
-  await snap(page, '07-agents-failure');
-  for (let i = 0; i < 3; i++) await step.click();
-  await page.getByRole('button', {name: '退回复核'}).click();
-  await page.getByRole('button', {name: '复核退回稿'}).click();
-  await step.click();
-  await page.getByRole('button', {name: '批准演练稿'}).click();
-  check((await page.locator('.agents-trail').textContent()).includes('负责人批准'), '协作演练经退回、复核与再次批准结束');
+  for (let seq = 1; seq <= 22; seq++) {
+    await step.click();
+    check(await agent.locator('[data-agent-current]').getAttribute('data-agent-current') === String(seq), '回放事件 ' + seq);
+    if (seq === 14) await snap(page, '07-agents-failure');
+    if (seq === 20) check(await agent.getAttribute('data-agent-state') === 'awaiting-approval', '原执行暂停等待审批');
+  }
+  check(await agent.getAttribute('data-agent-state') === 'accepted', '回放显示已批准文案，暂缓发布');
   await snap(page, '08-agents-approved');
-  check(await noOverflow(page), '指挥中心 1440 像素宽无横向溢出');
   await page.close();
-
   for (const id of ['universe', 'prompt', 'agents']) {
     page = await open(390, 844, id);
     await page.waitForTimeout(250);

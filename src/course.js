@@ -9,22 +9,22 @@ export const sections = [
 
 export const pages = [
   {id: 'brief', title: '共享修理日', section: 0, time: '00–03 分钟', type: 'hero', draw: opening},
-  {id: 'choose', title: '先分清要做什么', section: 0, time: '03–06 分钟', type: 'choose', draw: choose},
+  {id: 'choose', title: '给任务选工具', section: 0, time: '03–06 分钟', type: 'choose', draw: choose},
   {id: 'universe', title: 'AI 数字宇宙', section: 0, time: '06–10 分钟', scene: 'universe', take: '切换任务，观察模型、资料工具与人工核验如何接力。'},
-  {id: 'prompt-basics', title: '把请求写成工作说明', section: 1, time: '10–14 分钟', type: 'prompt-basics', draw: promptBasics},
-  {id: 'prompt', title: '提示词编译实验室', section: 1, time: '14–20 分钟', scene: 'prompt', take: '先拆解一句请求，再补齐信息并检查两个版本。'},
-  {id: 'factcheck', title: '这份招募稿，能发吗？', section: 1, time: '20–25 分钟', type: 'factcheck', draw: factcheck},
-  {id: 'skill', title: '把一次做对的流程留下来', section: 2, time: '25–30 分钟', type: 'skill', draw: skill},
-  {id: 'agents', title: 'Multi-Agent 指挥中心', section: 2, time: '30–38 分钟', scene: 'agents', take: '单步追踪四个角色，查看初稿如何退回、修正并交给人审批。'},
-  {id: 'release', title: '通过审核，就能发布吗？', section: 2, time: '38–40 分钟', type: 'release', draw: release},
-  {id: 'recap', title: '把这套方法带回社区', section: 3, time: '40–45 分钟', type: 'recap', draw: recap}
+  {id: 'prompt-basics', title: '写一份可验收的提示词', section: 1, time: '10–14 分钟', type: 'prompt-basics', draw: promptBasics},
+  {id: 'prompt', title: 'Prompt 工程实验室', section: 1, time: '14–20 分钟', scene: 'prompt', take: '改写同一个请求，比较两个版本与真实模型样本。'},
+  {id: 'factcheck', title: '用资料复核招募稿', section: 1, time: '20–25 分钟', type: 'factcheck', draw: factcheck},
+  {id: 'skill', title: '把核查做成 Skill', section: 2, time: '25–30 分钟', type: 'skill', draw: skill},
+  {id: 'agents', title: 'Multi-Agent 指挥中心', section: 2, time: '30–38 分钟', scene: 'agents', take: '查看任务计划、工具返回、模型产物和人工审批。'},
+  {id: 'release', title: '谁能批准发布？', section: 2, time: '38–40 分钟', type: 'release', draw: release},
+  {id: 'recap', title: '交付一张工作卡', section: 3, time: '40–45 分钟', type: 'recap', draw: recap}
 ];
 
 const facts = [
-  ['周六 14:00–15:30', '活动时段'],
-  ['40 名居民 · 4 名志愿者', '参与规模'],
-  ['¥800', '活动预算'],
-  ['待确认', '活动场地']
+  ['周六 14:00–15:30', 'R01 · 活动时段'],
+  ['40 名居民 · 4 名志愿者', 'R01、R02 · 参与规模'],
+  ['¥800', 'R02 · 活动预算'],
+  ['待确认', 'R05 · 活动场地']
 ];
 const factRows = () => facts.map(([value, label]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('');
 const title = (text) => `<h1 id="slide-title" tabindex="-1">${text}</h1>`;
@@ -34,22 +34,22 @@ function opening(root, entry, icon) {
   root.innerHTML = `<div class="hero-layout">
     <div class="hero-main"><p class="overline">丽景社区 · 公益活动策划演练</p>
       ${title(entry.title)}<p class="hero-sub">用 AI 策划一场<br>居民能参加的活动。</p>
-      <p class="hero-question">今天的交付物是一份招募稿。<br>从选工具开始，做到敢交给负责人审核。</p>
+      <p class="hero-question">今天交一份招募材料给负责人。<br>附上事实对照、待确认事项和发布决定。</p>
       <button type="button" class="lesson-button lesson-button--primary" data-action="next">开始实战${icon('next')}</button>
     </div>
     <div class="event-sheet"><div class="event-sheet__top"><span>活动资料单</span><span>课堂案例</span></div>
       <div class="event-sheet__title"><span class="event-glyph" aria-hidden="true">✳</span><h2>共享修理日</h2></div>
       <dl>${factRows()}</dl>
-      <div class="event-sheet__limits">只接衣物与小型非电器<span>·</span>不采集个人联系方式</div>
+      <div class="event-sheet__limits"><span>R03 · 只接衣物与小型非电器</span><span>R04 · 不采集个人联系方式</span></div>
     </div>
     </div><div class="hero-agenda">${sections.map((section) => `<div><strong>${section.label}</strong><span>${section.time}</span></div>`).join('')}</div>`;
 }
 
 function choose(root, entry) {
   const jobs = [
-    ['把已知内容写成招募稿', '语言模型', '把给定事实改写成居民能看懂的文字。', '核对事实、语气与篇幅'],
-    ['查活动室这周能不能用', '公开来源 + 人工确认', '公开通知提供线索，活动负责人确认可用性。', '能给出来源、日期与确认人'],
-    ['安排 4 名志愿者轮班', '表格', '用行列看清时段、任务及各岗位的覆盖。', '每段有人、同一人无重叠']
+    ['把已知内容写成招募稿', '语言模型', '把资料 R01–R05 改写成居民能看懂的文字。', '核对事实、语气与篇幅'],
+    ['查活动室这周能不能用', '资料检索及人工确认', '公开通知提供线索，场地管理方确认本次可用性。', '能给出来源、日期与确认人'],
+    ['安排 4 名志愿者轮班', '表格', '按 R02 的人数查看时段和岗位覆盖。', '每段有人、同一人无重叠']
   ];
   root.innerHTML = heading('01 / AI 工具选择', entry.title, '同一场活动里，写稿、核实和排班需要不同的工具。') +
     `<div class="decision-ledger">${jobs.map(([job, tool, reason, standard], i) => `<article><span class="ledger-num">0${i+1}</span><h2>${job}</h2><div><strong>${tool}</strong><p>${reason}</p></div><span class="ledger-check">${standard}</span></article>`).join('')}</div>
@@ -77,7 +77,7 @@ function factcheck(root, entry) {
   root.innerHTML = heading('02 / 提示词实战', entry.title, '对照资料单，点出需要修改的话。') +
     `<div class="proof-layout"><section class="proof-paper" aria-labelledby="proof-title"><div class="sheet-tag">模拟初稿 / 待复核</div><h2 id="proof-title">共享修理日招募</h2>
     <div class="proof-choices">${[3, 0, 1, 2].map((i) => `<button type="button" data-choice="${i}">${statements[i][0]}</button>`).join('')}</div></section>
-    <aside class="proof-rail"><h2>对照活动资料单</h2><ul><li>周六 14:00–15:30，40 名居民</li><li>场地待确认</li><li>只接衣物与小型非电器</li><li>不采集个人联系方式</li></ul><p class="feedback" role="status">0/3 · 请选择一处有问题的话。</p></aside></div>`;
+    <aside class="proof-rail"><h2>对照活动资料单</h2><ul><li>R01 · 周六 14:00–15:30，40 名居民</li><li>R05 · 场地待确认</li><li>R03 · 只接衣物与小型非电器</li><li>R04 · 不采集个人联系方式</li></ul><p class="feedback" role="status">0/3 · 请选择一处有问题的话。</p></aside></div>`;
   const picked = new Set();
   root.querySelectorAll('[data-choice]').forEach((button) => button.addEventListener('click', () => {
     const id = Number(button.dataset.choice);

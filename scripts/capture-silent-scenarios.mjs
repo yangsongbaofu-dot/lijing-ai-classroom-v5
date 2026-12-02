@@ -19,6 +19,7 @@ try {
     ['prompt', '02-prompt-lab', prompt],
     ['agents', '03-multi-agent', agents],
   ]) {
+    if (process.env.LIJING_RECORD_SCENE && id !== process.env.LIJING_RECORD_SCENE) continue;
     const context = await browser.newContext({
       viewport: size, offline: true, recordVideo: {dir: out, size}, reducedMotion: 'no-preference',
     });
@@ -98,6 +99,7 @@ async function universe(page) {
   await page.waitForTimeout(1550);
   const tasks = page.locator('[data-atlas-task]');
   await show(page, tasks.nth(1), 1700);
+  await show(page, page.getByRole('button', {name: '重播路径'}), 1700);
   const canvas = page.locator('canvas');
   const priorView = await canvas.getAttribute('data-atlas-camera');
   await canvas.focus();
@@ -127,25 +129,22 @@ async function prompt(page) {
   await show(page, page.getByRole('button', {name: '保存为 B'}), 700);
   await show(page, page.getByRole('tab', {name: '版本对比'}), 1900);
   assert.match(await page.getByRole('tabpanel').textContent(), /交由活动负责人核对/);
-  await show(page, page.getByRole('tab', {name: '质量检查'}), 2400);
+  await show(page, page.getByRole('tab', {name: '质量检查'}), 1650);
+  await show(page, page.getByRole('button', {name: '载入冲突反例'}), 1200);
+  await show(page, page.getByRole('button', {name: '对照 R05'}), 1800);
+  await show(page, page.getByRole('tab', {name: '模型样本'}), 2600);
 }
 
 async function agents(page) {
   const scene = page.locator('.agents');
-  await scene.waitFor();
-  await page.waitForTimeout(1750);
-  const step = page.getByRole('button', {name: '单步推进'});
-  await show(page, step, 950);
-  await show(page, step, 1700);
-  assert.equal(await scene.locator('[data-state="running"]').count(), 2);
-  await show(page, step, 850);
-  await show(page, step, 850);
-  await show(page, step, 2200);
-  assert.equal(await scene.locator('[data-agent-node="review"]').getAttribute('data-state'), 'failed');
-  await show(page, step, 1250);
-  await show(page, step, 950);
-  await show(page, step, 2300);
-  assert.equal(await scene.getAttribute('data-agent-state'), 'awaiting-approval');
-  await show(page, page.getByRole('button', {name: '批准演练稿'}), 2200);
+  await scene.getByText('真实运行记录回放', {exact: true}).waitFor();
+  await page.waitForTimeout(1600);
+  const step = scene.getByRole('button', {name: '单步推进'});
+  for (let seq = 1; seq <= 22; seq += 1) {
+    if ([1, 6, 7, 9, 14, 16, 20, 22].includes(seq)) await show(page, step, seq === 20 ? 1900 : 980);
+    else await step.click();
+    assert.equal(await scene.locator('[data-agent-current]').getAttribute('data-agent-current'), String(seq));
+  }
   assert.equal(await scene.getAttribute('data-agent-state'), 'accepted');
+  await page.waitForTimeout(2100);
 }

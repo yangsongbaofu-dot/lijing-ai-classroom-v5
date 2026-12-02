@@ -8,7 +8,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, offline: true });
   const url = pathToFileURL(resolve('dist', 'prototypes.html')).href;
   await page.goto(url);
-  for (const [scene, title] of Object.entries({ universe: 'AI 数字宇宙', prompt: '提示词编译实验室', agents: 'Multi-Agent 指挥中心' })) {
+  for (const [scene, title] of Object.entries({ universe: 'AI 数字宇宙', prompt: 'Prompt 工程实验室', agents: 'Multi-Agent 指挥中心' })) {
     await page.getByRole('button', { name: title, exact: true }).click({ timeout: 4000 });
     assert.equal(await page.locator('h1').textContent(), title);
     assert.ok(await page.locator('[data-scene-host] button').count(), scene);

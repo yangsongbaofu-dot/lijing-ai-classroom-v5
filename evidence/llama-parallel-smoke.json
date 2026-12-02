@@ -1,0 +1,92 @@
+[
+  {
+    "label": "model routed tool call",
+    "duration_ms": 1139,
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "tool_calls",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "",
+            "tool_calls": [
+              {
+                "type": "function",
+                "function": {
+                  "name": "source_fact",
+                  "arguments": "{\"topic\": \"location\"}"
+                },
+                "id": "QLtdmJknPxtJlkcZIXiVdOs6kDLzMqDr"
+              }
+            ]
+          }
+        }
+      ],
+      "created": 1796200401,
+      "model": "Qwen3-1.7B",
+      "system_fingerprint": "b12921-08dc1cea9",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 20,
+        "prompt_tokens": 222,
+        "total_tokens": 242,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-SnSMFwfubGYAIS5W6bRdWOcK65T29HcO",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 222,
+        "prompt_ms": 433.485,
+        "prompt_per_token_ms": 1.9526351351351352,
+        "prompt_per_second": 512.1284473511193,
+        "predicted_n": 20,
+        "predicted_ms": 205.375,
+        "predicted_per_token_ms": 10.80921052631579,
+        "predicted_per_second": 92.51369446135118
+      }
+    }
+  },
+  {
+    "label": "parallel model-generated initial draft",
+    "duration_ms": 1375,
+    "response": {
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "周六 14:00–15:30，招募40名居民参与社区共享修理日，活动内容为衣物或小型非电器的修理，场地待确认，不采集个人联系方式。"
+          }
+        }
+      ],
+      "created": 1796200401,
+      "model": "Qwen3-1.7B",
+      "system_fingerprint": "b12921-08dc1cea9",
+      "object": "chat.completion",
+      "usage": {
+        "completion_tokens": 46,
+        "prompt_tokens": 254,
+        "total_tokens": 300,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "id": "chatcmpl-TC2Vo707FTWwz8M9ouOSRfn9Ho4ytkc2",
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 254,
+        "prompt_ms": 434.155,
+        "prompt_per_token_ms": 1.709271653543307,
+        "prompt_per_second": 585.044511752715,
+        "predicted_n": 46,
+        "predicted_ms": 451.166,
+        "predicted_per_token_ms": 10.02591111111111,
+        "predicted_per_second": 99.74155853942895
+      }
+    }
+  }
+]

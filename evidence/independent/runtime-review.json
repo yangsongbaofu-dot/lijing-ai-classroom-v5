@@ -1,0 +1,573 @@
+{
+  "endpoint": "http://127.0.0.1:8766",
+  "health": {
+    "status": "ok",
+    "model": "Qwen3-1.7B",
+    "runtime": "LangGraph"
+  },
+  "approval": {
+    "schema": 1,
+    "id": "3ff30ba08fe04ab5a647147f6de513c8",
+    "mode": "live",
+    "model": "Qwen3-1.7B",
+    "startedAt": "2026-12-02T16:43:00.162+08:00",
+    "status": "accepted",
+    "events": [
+      {
+        "seq": 1,
+        "node": "planning",
+        "kind": "start",
+        "at": "2026-12-02T16:43:00.170+08:00",
+        "detail": "编排开始，目标为交审一份共享修理日志愿活动的居民招募稿。"
+      },
+      {
+        "seq": 2,
+        "node": "planning",
+        "kind": "model",
+        "at": "2026-12-02T16:43:01.005+08:00",
+        "detail": "本地模型给出分工建议。",
+        "output": {
+          "responseId": "chatcmpl-HMb1NglsLb6wxJYtiEkNfgui68CNwz0T",
+          "model": "Qwen3-1.7B",
+          "usage": {
+            "completion_tokens": 52,
+            "prompt_tokens": 99,
+            "total_tokens": 151,
+            "prompt_tokens_details": {
+              "cached_tokens": 98
+            }
+          },
+          "content": "事实研究员：请核实公益共享修理日的活动时间、地点及参与人员信息，确保内容准确无误。  \n稿件起草员：请根据事实研究员提供的信息，撰写吸引人的招募稿件，突出活动亮点与居民参与价值。",
+          "toolCalls": []
+        }
+      },
+      {
+        "seq": 3,
+        "node": "planning",
+        "kind": "finished",
+        "at": "2026-12-02T16:43:01.005+08:00",
+        "detail": "计划已交给研究与起草两条独立工作支线。",
+        "output": "事实研究员：请核实公益共享修理日的活动时间、地点及参与人员信息，确保内容准确无误。  \n稿件起草员：请根据事实研究员提供的信息，撰写吸引人的招募稿件，突出活动亮点与居民参与价值。"
+      },
+      {
+        "seq": 4,
+        "node": "creation",
+        "kind": "start",
+        "at": "2026-12-02T16:43:01.006+08:00",
+        "detail": "起草角色按活动资料写招募稿。"
+      },
+      {
+        "seq": 5,
+        "node": "research",
+        "kind": "start",
+        "at": "2026-12-02T16:43:01.006+08:00",
+        "detail": "资料角色依据计划查询可验证活动事实。"
+      },
+      {
+        "seq": 6,
+        "node": "research",
+        "kind": "model",
+        "at": "2026-12-02T16:43:01.632+08:00",
+        "detail": "模型为核验场地主动请求工具。",
+        "output": {
+          "responseId": "chatcmpl-gxheTpUigWiu7EwlV75RlH88kYmRsAQw",
+          "model": "Qwen3-1.7B",
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 304,
+            "total_tokens": 324,
+            "prompt_tokens_details": {
+              "cached_tokens": 303
+            }
+          },
+          "content": "",
+          "toolCalls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "source_fact",
+                "arguments": "{\"field\": \"location\"}"
+              },
+              "id": "KHBZI1pjf7qs6r7jvF4QVPURY08xumQj"
+            }
+          ]
+        }
+      },
+      {
+        "seq": 7,
+        "node": "research",
+        "kind": "tool",
+        "at": "2026-12-02T16:43:01.632+08:00",
+        "detail": "资料工具返回本课活动记录 R01–R05。",
+        "output": {
+          "tool": "source_fact",
+          "field": "location",
+          "facts": {
+            "R01": "周六 14:00–15:30，面向 40 名居民。",
+            "R02": "4 名志愿者，预算 800 元。",
+            "R03": "只接衣物或小型非电器。",
+            "R04": "不采集个人联系方式。",
+            "R05": "场地待确认。"
+          }
+        }
+      },
+      {
+        "seq": 8,
+        "node": "creation",
+        "kind": "model",
+        "at": "2026-12-02T16:43:02.056+08:00",
+        "detail": "本地模型生成初稿。",
+        "output": {
+          "responseId": "chatcmpl-HpPhgZHhUTLsPdUL37X239H1etGkeNBJ",
+          "model": "Qwen3-1.7B",
+          "usage": {
+            "completion_tokens": 61,
+            "prompt_tokens": 256,
+            "total_tokens": 317,
+            "prompt_tokens_details": {
+              "cached_tokens": 255
+            }
+          },
+          "content": "**周六 14:00–15:30，40 名居民参与公益共享修理日**  \n活动面向居民，仅接收衣物或小型非电器。场地待确认，不采集个人联系方式。  \n请协助核实活动信息，共同打造社区共享空间。",
+          "toolCalls": []
+        }
+      },
+      {
+        "seq": 9,
+        "node": "creation",
+        "kind": "tool",
+        "at": "2026-12-02T16:43:02.056+08:00",
+        "detail": "启用课堂故障演练，把一处场地信息改成未经确认的地点。",
+        "output": {
+          "tool": "classroom_fault_injection",
+          "field": "R05",
+          "value": "社区活动室"
+        }
+      },
+      {
+        "seq": 10,
+        "node": "creation",
+        "kind": "finished",
+        "at": "2026-12-02T16:43:02.056+08:00",
+        "detail": "初稿已交审核。",
+        "output": "**周六 14:00–15:30，40 名居民参与公益共享修理日**  \n活动面向居民，仅接收衣物或小型非电器。活动在社区活动室举行，不采集个人联系方式。  \n请协助核实活动信息，共同打造社区共享空间。"
+      },
+      {
+        "seq": 11,
+        "node": "research",
+        "kind": "model",
+        "at": "2026-12-02T16:43:02.132+08:00",
+        "detail": "模型根据工具返回整理场地证据。",
+        "output": {
+          "responseId": "chatcmpl-pRPAYCIM2Fr1KqTrHZoEJ1k4JfPaJufz",
+          "model": "Qwen3-1.7B",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 291,
+            "total_tokens": 305,
+            "prompt_tokens_details": {
+              "cached_tokens": 290
+            }
+          },
+          "content": "场地状态：待确认。证据编号：R05。",
+          "toolCalls": []
+        }
+      },
+      {
+        "seq": 12,
+        "node": "research",
+        "kind": "finished",
+        "at": "2026-12-02T16:43:02.132+08:00",
+        "detail": "资料已交审核。",
+        "output": "场地状态：待确认。证据编号：R05。"
+      },
+      {
+        "seq": 13,
+        "node": "review",
+        "kind": "start",
+        "at": "2026-12-02T16:43:02.133+08:00",
+        "detail": "研究与起草结果齐备，开始按资料逐项核验。"
+      },
+      {
+        "seq": 14,
+        "node": "review",
+        "kind": "failed",
+        "at": "2026-12-02T16:43:02.133+08:00",
+        "detail": "规则检查退回稿件。",
+        "output": {
+          "tool": "fact_check",
+          "checks": {
+            "R01": true,
+            "R03": true,
+            "R04": true,
+            "R05": false
+          },
+          "issues": [
+            "R05 需与活动资料一致，场地待确认。"
+          ],
+          "attempt": 1
+        }
+      },
+      {
+        "seq": 15,
+        "node": "creation",
+        "kind": "start",
+        "at": "2026-12-02T16:43:02.133+08:00",
+        "detail": "起草角色依据审核问题重新生成招募稿。"
+      },
+      {
+        "seq": 16,
+        "node": "creation",
+        "kind": "model",
+        "at": "2026-12-02T16:43:03.020+08:00",
+        "detail": "本地模型根据审核反馈重新起草。",
+        "output": {
+          "responseId": "chatcmpl-FP4vq75Cl4OP44SOcc7pOZIEC2bINXBU",
+          "model": "Qwen3-1.7B",
+          "usage": {
+            "completion_tokens": 56,
+            "prompt_tokens": 280,
+            "total_tokens": 336,
+            "prompt_tokens_details": {
+              "cached_tokens": 235
+            }
+          },
+          "content": "**招募公告**  \n周六 14:00–15:30，面向 40 名居民。活动内容为衣物或小型非电器修理，场地待确认。不采集个人联系方式。居民可参与活动，共同维护社区资源。",
+          "toolCalls": []
+        }
+      },
+      {
+        "seq": 17,
+        "node": "creation",
+        "kind": "finished",
+        "at": "2026-12-02T16:43:03.020+08:00",
+        "detail": "修订稿已交审核。",
+        "output": "**招募公告**  \n周六 14:00–15:30，面向 40 名居民。活动内容为衣物或小型非电器修理，场地待确认。不采集个人联系方式。居民可参与活动，共同维护社区资源。"
+      },
+      {
+        "seq": 18,
+        "node": "review",
+        "kind": "start",
+        "at": "2026-12-02T16:43:03.021+08:00",
+        "detail": "研究与起草结果齐备，开始按资料逐项核验。"
+      },
+      {
+        "seq": 19,
+        "node": "review",
+        "kind": "finished",
+        "at": "2026-12-02T16:43:03.021+08:00",
+        "detail": "规则检查通过，下一步交活动负责人。",
+        "output": {
+          "tool": "fact_check",
+          "checks": {
+            "R01": true,
+            "R03": true,
+            "R04": true,
+            "R05": true
+          },
+          "issues": [],
+          "attempt": 2
+        }
+      },
+      {
+        "seq": 20,
+        "node": "approval",
+        "kind": "interrupt",
+        "at": "2026-12-02T16:43:03.022+08:00",
+        "detail": "工作流已暂停，等待活动负责人作出决定。",
+        "output": {
+          "draft": "**招募公告**  \n周六 14:00–15:30，面向 40 名居民。活动内容为衣物或小型非电器修理，场地待确认。不采集个人联系方式。居民可参与活动，共同维护社区资源。",
+          "reason": "场地待确认。"
+        }
+      },
+      {
+        "seq": 21,
+        "node": "approval",
+        "kind": "decision",
+        "at": "2026-12-02T16:43:04.018+08:00",
+        "detail": "演练负责人批准文案，暂缓发布。",
+        "output": {
+          "approved": true,
+          "publish": false
+        }
+      },
+      {
+        "seq": 22,
+        "node": "delivery",
+        "kind": "finished",
+        "at": "2026-12-02T16:43:04.018+08:00",
+        "detail": "交付招募稿、资料对照和待确认项。对外发布暂缓。",
+        "output": {
+          "draft": "**招募公告**  \n周六 14:00–15:30，面向 40 名居民。活动内容为衣物或小型非电器修理，场地待确认。不采集个人联系方式。居民可参与活动，共同维护社区资源。",
+          "sourceIds": [
+            "R01",
+            "R02",
+            "R03",
+            "R04",
+            "R05"
+          ],
+          "pending": "场地待确认。"
+        }
+      }
+    ],
+    "draft": "**招募公告**  \n周六 14:00–15:30，面向 40 名居民。活动内容为衣物或小型非电器修理，场地待确认。不采集个人联系方式。居民可参与活动，共同维护社区资源。",
+    "sources": {
+      "R01": "周六 14:00–15:30，面向 40 名居民。",
+      "R02": "4 名志愿者，预算 800 元。",
+      "R03": "只接衣物或小型非电器。",
+      "R04": "不采集个人联系方式。",
+      "R05": "场地待确认。"
+    },
+    "decision": {
+      "approved": true,
+      "publish": false
+    }
+  },
+  "return": {
+    "schema": 1,
+    "id": "2341765a52fb45c2b538fdae71b9d055",
+    "mode": "live",
+    "model": "Qwen3-1.7B",
+    "startedAt": "2026-12-02T16:43:04.027+08:00",
+    "status": "returned",
+    "events": [
+      {
+        "seq": 1,
+        "node": "planning",
+        "kind": "start",
+        "at": "2026-12-02T16:43:04.033+08:00",
+        "detail": "编排开始，目标为交审一份共享修理日志愿活动的居民招募稿。"
+      },
+      {
+        "seq": 2,
+        "node": "planning",
+        "kind": "model",
+        "at": "2026-12-02T16:43:04.880+08:00",
+        "detail": "本地模型给出分工建议。",
+        "output": {
+          "responseId": "chatcmpl-QEuE8DBqUa0Sc7PoVOND8Ok6HcES0j6p",
+          "model": "Qwen3-1.7B",
+          "usage": {
+            "completion_tokens": 52,
+            "prompt_tokens": 99,
+            "total_tokens": 151,
+            "prompt_tokens_details": {
+              "cached_tokens": 98
+            }
+          },
+          "content": "事实研究员：请核实公益共享修理日的活动时间、地点及参与人员信息，确保内容准确无误。  \n稿件起草员：请根据事实研究员提供的信息，撰写吸引人的招募稿件，突出活动亮点与居民参与价值。",
+          "toolCalls": []
+        }
+      },
+      {
+        "seq": 3,
+        "node": "planning",
+        "kind": "finished",
+        "at": "2026-12-02T16:43:04.880+08:00",
+        "detail": "计划已交给研究与起草两条独立工作支线。",
+        "output": "事实研究员：请核实公益共享修理日的活动时间、地点及参与人员信息，确保内容准确无误。  \n稿件起草员：请根据事实研究员提供的信息，撰写吸引人的招募稿件，突出活动亮点与居民参与价值。"
+      },
+      {
+        "seq": 4,
+        "node": "creation",
+        "kind": "start",
+        "at": "2026-12-02T16:43:04.881+08:00",
+        "detail": "起草角色按活动资料写招募稿。"
+      },
+      {
+        "seq": 5,
+        "node": "research",
+        "kind": "start",
+        "at": "2026-12-02T16:43:04.882+08:00",
+        "detail": "资料角色依据计划查询可验证活动事实。"
+      },
+      {
+        "seq": 6,
+        "node": "research",
+        "kind": "model",
+        "at": "2026-12-02T16:43:05.548+08:00",
+        "detail": "模型为核验场地主动请求工具。",
+        "output": {
+          "responseId": "chatcmpl-vEsxuYurzRVDy5Wi83p7ig0Y1Z3pi6Ro",
+          "model": "Qwen3-1.7B",
+          "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 304,
+            "total_tokens": 324,
+            "prompt_tokens_details": {
+              "cached_tokens": 303
+            }
+          },
+          "content": "",
+          "toolCalls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "source_fact",
+                "arguments": "{\"field\": \"location\"}"
+              },
+              "id": "u8YXxehjMtqqkNNrdftQ356jxYe5xj0D"
+            }
+          ]
+        }
+      },
+      {
+        "seq": 7,
+        "node": "research",
+        "kind": "tool",
+        "at": "2026-12-02T16:43:05.548+08:00",
+        "detail": "资料工具返回本课活动记录 R01–R05。",
+        "output": {
+          "tool": "source_fact",
+          "field": "location",
+          "facts": {
+            "R01": "周六 14:00–15:30，面向 40 名居民。",
+            "R02": "4 名志愿者，预算 800 元。",
+            "R03": "只接衣物或小型非电器。",
+            "R04": "不采集个人联系方式。",
+            "R05": "场地待确认。"
+          }
+        }
+      },
+      {
+        "seq": 8,
+        "node": "creation",
+        "kind": "model",
+        "at": "2026-12-02T16:43:05.967+08:00",
+        "detail": "本地模型生成初稿。",
+        "output": {
+          "responseId": "chatcmpl-WVh6p2G87vXkGbEhS5Gje8IgDqNVHjxx",
+          "model": "Qwen3-1.7B",
+          "usage": {
+            "completion_tokens": 61,
+            "prompt_tokens": 256,
+            "total_tokens": 317,
+            "prompt_tokens_details": {
+              "cached_tokens": 235
+            }
+          },
+          "content": "**周六 14:00–15:30，40 名居民参与公益共享修理日**  \n活动面向居民，仅接收衣物或小型非电器。场地待确认，不采集个人联系方式。  \n请协助核实活动信息，共同打造社区共享空间。",
+          "toolCalls": []
+        }
+      },
+      {
+        "seq": 9,
+        "node": "creation",
+        "kind": "finished",
+        "at": "2026-12-02T16:43:05.967+08:00",
+        "detail": "初稿已交审核。",
+        "output": "**周六 14:00–15:30，40 名居民参与公益共享修理日**  \n活动面向居民，仅接收衣物或小型非电器。场地待确认，不采集个人联系方式。  \n请协助核实活动信息，共同打造社区共享空间。"
+      },
+      {
+        "seq": 10,
+        "node": "research",
+        "kind": "model",
+        "at": "2026-12-02T16:43:06.033+08:00",
+        "detail": "模型根据工具返回整理场地证据。",
+        "output": {
+          "responseId": "chatcmpl-N5JrZD69cpNxV607LTdjvnqIuPrtf0ln",
+          "model": "Qwen3-1.7B",
+          "usage": {
+            "completion_tokens": 14,
+            "prompt_tokens": 291,
+            "total_tokens": 305,
+            "prompt_tokens_details": {
+              "cached_tokens": 290
+            }
+          },
+          "content": "场地状态：待确认。证据编号：R05。",
+          "toolCalls": []
+        }
+      },
+      {
+        "seq": 11,
+        "node": "research",
+        "kind": "finished",
+        "at": "2026-12-02T16:43:06.033+08:00",
+        "detail": "资料已交审核。",
+        "output": "场地状态：待确认。证据编号：R05。"
+      },
+      {
+        "seq": 12,
+        "node": "review",
+        "kind": "start",
+        "at": "2026-12-02T16:43:06.034+08:00",
+        "detail": "研究与起草结果齐备，开始按资料逐项核验。"
+      },
+      {
+        "seq": 13,
+        "node": "review",
+        "kind": "finished",
+        "at": "2026-12-02T16:43:06.034+08:00",
+        "detail": "规则检查通过，下一步交活动负责人。",
+        "output": {
+          "tool": "fact_check",
+          "checks": {
+            "R01": true,
+            "R03": true,
+            "R04": true,
+            "R05": true
+          },
+          "issues": [],
+          "attempt": 1
+        }
+      },
+      {
+        "seq": 14,
+        "node": "approval",
+        "kind": "interrupt",
+        "at": "2026-12-02T16:43:06.035+08:00",
+        "detail": "工作流已暂停，等待活动负责人作出决定。",
+        "output": {
+          "draft": "**周六 14:00–15:30，40 名居民参与公益共享修理日**  \n活动面向居民，仅接收衣物或小型非电器。场地待确认，不采集个人联系方式。  \n请协助核实活动信息，共同打造社区共享空间。",
+          "reason": "场地待确认。"
+        }
+      },
+      {
+        "seq": 15,
+        "node": "approval",
+        "kind": "decision",
+        "at": "2026-12-02T16:43:06.062+08:00",
+        "detail": "演练负责人退回复核。",
+        "output": {
+          "approved": false,
+          "publish": false
+        }
+      },
+      {
+        "seq": 16,
+        "node": "delivery",
+        "kind": "finished",
+        "at": "2026-12-02T16:43:06.063+08:00",
+        "detail": "负责人决定退回，稿件暂不交付。",
+        "output": {
+          "pending": "场地待确认。"
+        }
+      }
+    ],
+    "draft": "**周六 14:00–15:30，40 名居民参与公益共享修理日**  \n活动面向居民，仅接收衣物或小型非电器。场地待确认，不采集个人联系方式。  \n请协助核实活动信息，共同打造社区共享空间。",
+    "sources": {
+      "R01": "周六 14:00–15:30，面向 40 名居民。",
+      "R02": "4 名志愿者，预算 800 元。",
+      "R03": "只接衣物或小型非电器。",
+      "R04": "不采集个人联系方式。",
+      "R05": "场地待确认。"
+    },
+    "decision": {
+      "approved": false,
+      "publish": false
+    }
+  },
+  "checked": [
+    "new real runs",
+    "actual model completion ids",
+    "R05 tool results",
+    "failure and retry",
+    "persistent approval pause",
+    "resume",
+    "return without delivery",
+    "no public publishing",
+    "duplicate decision conflict",
+    "foreign origin denied"
+  ]
+}

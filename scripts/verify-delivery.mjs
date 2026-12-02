@@ -6,25 +6,25 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 
 const root = process.cwd();
-const publicUrl = 'https://yangsongbaofu-dot.github.io/lijing-ai-classroom-v4/';
-const downloads = 'https://github.com/yangsongbaofu-dot/lijing-ai-classroom-v4/releases/download/v4.0.0/';
+const publicUrl = 'https://yangsongbaofu-dot.github.io/lijing-ai-classroom-v5/';
+const downloads = 'https://github.com/yangsongbaofu-dot/lijing-ai-classroom-v5/releases/download/v5.0.0/';
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
-const files = ['index.html', 'presenter-guide.md', 'independent-review.md',
+const files = ['index.html', 'presenter-guide.md', 'independent-review.md', 'docs/skill-agent-execution.md',
   'evidence/recordings/01-ai-universe.mp4', 'evidence/recordings/02-prompt-lab.mp4',
   'evidence/recordings/03-multi-agent.mp4'];
-const report = { checkedAt: new Date().toISOString(), project: root, publicUrl,
+const report = { checkedAt: new Date().toISOString(), edition: 5, publicUrl,
   anonymousHttp: [], browser: {}, media: [], sourceInventory: [] };
 for (const path of files) {
   const local = await readFile(path);
   const remoteUrl = path === 'index.html' ? publicUrl : downloads + path.split('/').at(-1);
   const download = spawnSync('curl.exe', ['-q', '--location', '--silent', '--show-error', '--fail',
-    '--connect-timeout', '20', '--max-time', '60', '--user-agent', 'Lijing-V4-Delivery-Check',
+    '--connect-timeout', '20', '--max-time', '60', '--user-agent', 'Lijing-V5-Delivery-Check',
     '--write-out', '%{stderr}%{http_code}', remoteUrl], {windowsHide:true, maxBuffer:32*1024*1024});
   assert.equal(download.status, 0, remoteUrl + ' ' + download.stderr?.toString());
   assert.equal(download.stderr.toString().trim(), '200', remoteUrl);
   const remote = download.stdout;
   assert.equal(hash(local), hash(remote), path);
-  const entry = {path: resolve(path), bytes: local.length, sha256: hash(local), url: remoteUrl,
+  const entry = {path, bytes: local.length, sha256: hash(local), url: remoteUrl,
     status: 200, matchesLocal: true, authorizationSent: false};
   report.anonymousHttp.push(entry);
   if (path.endsWith('.mp4')) {
@@ -38,7 +38,7 @@ for (const path of files) {
     assert.equal(stream.codec_name, 'h264');
     assert.equal(stream.width, 1440);
     assert.equal(stream.height, 900);
-    report.media.push({path: resolve(path), codec: stream.codec_name, width:stream.width,
+    report.media.push({path, codec: stream.codec_name, width:stream.width,
       height:stream.height, audioTracks:0, duration:Number(metadata.format.duration)});
   }
 }

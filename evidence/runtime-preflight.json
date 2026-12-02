@@ -1,0 +1,22 @@
+{
+  "time": "2026-12-02T16:28:00+08:00",
+  "releases": {
+    "llama-vulkan-b12921.zip": {
+      "sha256": "b81aca8bbebc6f1f8992e4c528e9251a56074cf8ee3d50f72bc7054b661f82c7",
+      "bytes": 38095523
+    },
+    "llama-cpu-b12921.zip": {
+      "sha256": "808655544475b6902463826516d6a7095e1c6f5cf10f13407dc73396006a5687",
+      "bytes": 25565632
+    }
+  },
+  "version": "version: 1.1.0-dev (build 12921, commit 08dc1cea9)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "devices": "Available devices:\n  Vulkan0: AMD Radeon RX 6750 GRE 10GB (10224 MiB, 9426 MiB free)",
+  "packages": {
+    "langgraph": "1.2.25",
+    "fastapi": "0.165.0",
+    "uvicorn": "0.55.0",
+    "httpx": "0.29.0"
+  },
+  "langgraph_approval_smoke": "StateGraph compiled with InMemorySaver, paused using interrupt, resumed using Command(resume=...), expected state asserted."
+}

@@ -11,23 +11,23 @@ const result = await build({
   target: ['chrome105', 'firefox115', 'safari16'],
 });
 const get = (extension) => result.outputFiles.find((file) => file.path.endsWith(extension)).text;
-const license = await readFile('node_modules/three/LICENSE', 'utf8');
+const license = await readFile('THIRD-PARTY-LICENSES.txt', 'utf8');
 const html = `<!doctype html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0b1822">
-<meta name="description" content="丽景社区 AI 实战公开课 V4.0。用同一个社区公益活动练习选工具、写提示词与组织 AI 协作。">
-<title>丽景社区 · AI 实战公开课 V4.0</title>
+<meta name="theme-color" content="#102630">
+<meta name="description" content="丽景社区 AI 实战公开课 V5.0。用同一个社区公益活动练习选工具、写提示词与组织 AI 协作。">
+<title>丽景社区 · AI 实战公开课 V5.0</title>
 <style>${get('.css')}</style>
 </head>
 <body>
 <div id="app"></div>
 <noscript>请启用 JavaScript 以操作课件。</noscript>
 <script>${get('.js').replace(/<\/script/gi, '<\\/script')}</script>
-<!-- Three.js license
+<!-- Bundled library notices
 ${license}
 -->
 </body>

@@ -1,0 +1,46 @@
+{
+  "kind": "local-model-capture",
+  "recordedAt": "2026-12-02T08:31:14.427Z",
+  "model": "Qwen3-1.7B",
+  "engine": "llama.cpp b12921",
+  "material": "R01 周六14:00–15:30，面向40名居民；R02 4名志愿者，预算800元；R03 只接衣物与小型非电器；R04 不采集个人联系方式；R05 场地待确认。",
+  "settings": {
+    "temperature": 0,
+    "max_tokens": 360,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "runs": {
+    "A": {
+      "prompt": "帮我写一段社区活动招募文案。",
+      "output": "【社区共享修理日活动招募】\n\n亲爱的居民朋友们：\n\n我们诚邀您参与即将举办的“社区共享修理日”活动！本次活动旨在倡导绿色生活理念，鼓励大家共同参与物品的维修与再利用，让闲置物品焕发新生，减少资源浪费。\n\n活动时间：周六 14:00–15:30  \n参与对象：面向社区居民开放，欢迎踊跃报名  \n参与方式：请于本周五前联系社区服务中心，报名参加。  \n活动内容：  \n- 由志愿者带领，共同修理衣物、小家电等物品  \n- 促进邻里交流，增强社区凝聚力  \n- 为有需要的居民提供免费维修服务  \n\n我们期待您的参与，一起为社区营造一个更加环保、互助的环境！\n\n社区服务中心  \n2025年X月X日",
+      "id": "chatcmpl-NxNnAyVoSx04rZB8NtAYsZIHPKlJEbAT",
+      "durationMs": 1719,
+      "usage": {
+        "completion_tokens": 171,
+        "prompt_tokens": 110,
+        "total_tokens": 281,
+        "prompt_tokens_details": {
+          "cached_tokens": 3
+        }
+      },
+      "finishReason": "stop"
+    },
+    "B": {
+      "prompt": "【任务】起草「丽景社区共享修理日」的居民招募通知。\n【对象】面向社区居民，用简短、友好的中文。\n【事实】周六14:00–15:30，限40名居民，4名志愿者，预算800元，场地待确认。\n【边界】只接衣物与小型非电器。不采集个人联系方式。待确认信息照原样保留，不编造地址。\n【输出】先写标题，再写120字以内的正文，最后单列待确认事项。\n【验收】逐项核对活动事实、服务范围与隐私要求。遇到材料缺失，标注「待确认」。",
+      "output": "**标题：丽景社区共享修理日招募通知**\n\n亲爱的居民朋友们：  \n本周六14:00–15:30，丽景社区将举办共享修理日，限40人参与。活动将由4名志愿者协助，预算800元，场地待确认。仅接衣物与小型非电器，不采集个人联系方式。欢迎踊跃参与！\n\n**待确认事项：**  \nR01 周六14:00–15:30  \nR02 4名志愿者  \nR03 只接衣物与小型非电器  \nR04 不采集个人联系方式  \nR05 场地待确认",
+      "id": "chatcmpl-MzNSMWuOUELwbrBjFhaYRMTfeGKV5rzp",
+      "durationMs": 1468,
+      "usage": {
+        "completion_tokens": 144,
+        "prompt_tokens": 249,
+        "total_tokens": 393,
+        "prompt_tokens_details": {
+          "cached_tokens": 93
+        }
+      },
+      "finishReason": "stop"
+    }
+  }
+}

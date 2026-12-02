@@ -1,0 +1,57 @@
+{
+  "replayEventCount": 22,
+  "replay": "complete; no network",
+  "live": "LangGraph + Qwen3-1.7B。本次运行 3e8c649a962f4c4789083a5e52148995。",
+  "actualHttp": [
+    [
+      "http://127.0.0.1:8766/",
+      200
+    ],
+    [
+      "http://127.0.0.1:8766/api/runs",
+      202
+    ],
+    [
+      "http://127.0.0.1:8766/api/runs/3e8c649a962f4c4789083a5e52148995",
+      200
+    ],
+    [
+      "http://127.0.0.1:8766/api/runs/3e8c649a962f4c4789083a5e52148995",
+      200
+    ],
+    [
+      "http://127.0.0.1:8766/api/runs/3e8c649a962f4c4789083a5e52148995",
+      200
+    ],
+    [
+      "http://127.0.0.1:8766/api/runs/3e8c649a962f4c4789083a5e52148995",
+      200
+    ],
+    [
+      "http://127.0.0.1:8766/api/runs/3e8c649a962f4c4789083a5e52148995",
+      200
+    ],
+    [
+      "http://127.0.0.1:8766/api/runs/3e8c649a962f4c4789083a5e52148995",
+      200
+    ],
+    [
+      "http://127.0.0.1:8766/api/runs/3e8c649a962f4c4789083a5e52148995",
+      200
+    ],
+    [
+      "http://127.0.0.1:8766/api/runs/3e8c649a962f4c4789083a5e52148995",
+      200
+    ],
+    [
+      "http://127.0.0.1:8766/api/runs/3e8c649a962f4c4789083a5e52148995",
+      200
+    ],
+    [
+      "http://127.0.0.1:8766/api/runs/3e8c649a962f4c4789083a5e52148995/decision",
+      200
+    ]
+  ],
+  "approval": "paused and resumed from browser",
+  "publish": false
+}

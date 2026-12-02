@@ -1,0 +1,162 @@
+{
+  "artifact_sha256": "d035596f687348f6bb490e5821466963d7d0f9c485df21167902cf01896b50f7",
+  "checks": [
+    "10 slide titles and page schedule match the 45-minute script at three viewports",
+    "30 slide renders, no horizontal overflow, embedded video/audio, or JS exceptions",
+    "offline WebGL perspective, three task paths, and keyboard camera control",
+    "offline editable A/B, actual prior model responses, and R05 contradiction after lexical 6/6",
+    "offline fact check, reusable rule and human release decision"
+  ],
+  "pages": {
+    "1440x900/brief": {
+      "height": 900,
+      "viewport": 900,
+      "title": "共享修理日"
+    },
+    "1440x900/choose": {
+      "height": 900,
+      "viewport": 900,
+      "title": "给任务选工具"
+    },
+    "1440x900/universe": {
+      "height": 900,
+      "viewport": 900,
+      "title": "AI 数字宇宙"
+    },
+    "1440x900/prompt-basics": {
+      "height": 900,
+      "viewport": 900,
+      "title": "写一份可验收的提示词"
+    },
+    "1440x900/prompt": {
+      "height": 900,
+      "viewport": 900,
+      "title": "Prompt 工程实验室"
+    },
+    "1440x900/factcheck": {
+      "height": 900,
+      "viewport": 900,
+      "title": "用资料复核招募稿"
+    },
+    "1440x900/skill": {
+      "height": 900,
+      "viewport": 900,
+      "title": "把核查做成 Skill"
+    },
+    "1440x900/agents": {
+      "height": 900,
+      "viewport": 900,
+      "title": "Multi-Agent 指挥中心"
+    },
+    "1440x900/release": {
+      "height": 900,
+      "viewport": 900,
+      "title": "谁能批准发布？"
+    },
+    "1440x900/recap": {
+      "height": 900,
+      "viewport": 900,
+      "title": "交付一张工作卡"
+    },
+    "1280x720/brief": {
+      "height": 720,
+      "viewport": 720,
+      "title": "共享修理日"
+    },
+    "1280x720/choose": {
+      "height": 724,
+      "viewport": 720,
+      "title": "给任务选工具"
+    },
+    "1280x720/universe": {
+      "height": 726,
+      "viewport": 720,
+      "title": "AI 数字宇宙"
+    },
+    "1280x720/prompt-basics": {
+      "height": 720,
+      "viewport": 720,
+      "title": "写一份可验收的提示词"
+    },
+    "1280x720/prompt": {
+      "height": 777,
+      "viewport": 720,
+      "title": "Prompt 工程实验室"
+    },
+    "1280x720/factcheck": {
+      "height": 720,
+      "viewport": 720,
+      "title": "用资料复核招募稿"
+    },
+    "1280x720/skill": {
+      "height": 720,
+      "viewport": 720,
+      "title": "把核查做成 Skill"
+    },
+    "1280x720/agents": {
+      "height": 720,
+      "viewport": 720,
+      "title": "Multi-Agent 指挥中心"
+    },
+    "1280x720/release": {
+      "height": 720,
+      "viewport": 720,
+      "title": "谁能批准发布？"
+    },
+    "1280x720/recap": {
+      "height": 720,
+      "viewport": 720,
+      "title": "交付一张工作卡"
+    },
+    "360x800/brief": {
+      "height": 934,
+      "viewport": 800,
+      "title": "共享修理日"
+    },
+    "360x800/choose": {
+      "height": 837,
+      "viewport": 800,
+      "title": "给任务选工具"
+    },
+    "360x800/universe": {
+      "height": 1193,
+      "viewport": 800,
+      "title": "AI 数字宇宙"
+    },
+    "360x800/prompt-basics": {
+      "height": 915,
+      "viewport": 800,
+      "title": "写一份可验收的提示词"
+    },
+    "360x800/prompt": {
+      "height": 1296,
+      "viewport": 800,
+      "title": "Prompt 工程实验室"
+    },
+    "360x800/factcheck": {
+      "height": 811,
+      "viewport": 800,
+      "title": "用资料复核招募稿"
+    },
+    "360x800/skill": {
+      "height": 1116,
+      "viewport": 800,
+      "title": "把核查做成 Skill"
+    },
+    "360x800/agents": {
+      "height": 917,
+      "viewport": 800,
+      "title": "Multi-Agent 指挥中心"
+    },
+    "360x800/release": {
+      "height": 835,
+      "viewport": 800,
+      "title": "谁能批准发布？"
+    },
+    "360x800/recap": {
+      "height": 800,
+      "viewport": 800,
+      "title": "交付一张工作卡"
+    }
+  }
+}

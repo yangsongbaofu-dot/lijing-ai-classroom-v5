@@ -1,12 +1,12 @@
 
 .prompt-lab {
-  --prompt-paper: #e6f1ec;
-  --prompt-ink: #142532;
-  --prompt-mint: #8de0cb;
-  --prompt-amber: #ffc47c;
-  --prompt-white: #edf4f0;
-  --prompt-muted: #a9bdc6;
-  --prompt-line: #2e4655;
+  --prompt-paper: #f5f1e7;
+  --prompt-ink: #142b35;
+  --prompt-mint: var(--mint);
+  --prompt-amber: var(--amber);
+  --prompt-white: var(--text);
+  --prompt-muted: var(--muted);
+  --prompt-line: var(--line);
   --prompt-panel: #10232f;
   color: var(--prompt-white);
   inline-size: 100%;
@@ -171,7 +171,7 @@
 
 .prompt-lab__tabs {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: .12rem;
   padding-block-start: .55rem;
   border-block-end: 1px solid var(--prompt-line);
@@ -319,6 +319,37 @@
 .prompt-lab__diff-band li.prompt-lab__diff-empty::before { content: '·'; color: var(--prompt-muted); }
 .prompt-lab__diff-message { margin: .25rem 0; color: var(--prompt-muted); }
 
+.prompt-lab__exercise { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.prompt-lab__exercise p { flex-basis: 100%; margin: 0; line-height: 1.45; color: var(--prompt-muted); }
+.prompt-lab__model-source { margin: 0; color: var(--prompt-muted); font-size: .88rem; line-height: 1.45; }
+.prompt-lab__source-details { min-inline-size: 0; color: var(--prompt-muted); font-size: .84rem; line-height: 1.5; }
+.prompt-lab__source-details summary { color: var(--prompt-mint); cursor: pointer; }
+.prompt-lab__source-details p { margin: .4rem 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.prompt-lab__source-details code { overflow-wrap: anywhere; }
+.prompt-lab__model-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: .65rem;
+}
+.prompt-lab__sample { display: grid; gap: .45rem; min-inline-size: 0; }
+.prompt-lab__sample h5 { margin: 0; font-size: 1.05rem; }
+.prompt-lab__sample-note { margin: 0; color: var(--prompt-amber); font-size: .87rem; line-height: 1.45; }
+.prompt-lab__sample-output {
+  margin: 0;
+  min-block-size: 8rem;
+  max-block-size: clamp(8rem, 27vh, 19rem);
+  overflow: auto;
+  padding: .62rem .72rem;
+  border-radius: .2rem;
+  background: var(--prompt-paper);
+  color: var(--prompt-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: .92rem;
+  line-height: 1.55;
+}
+
 @media (max-width: 1060px) {
   .prompt-lab__row {
     grid-template-columns: 1.55rem minmax(0, 1fr) 2.6rem;
@@ -332,6 +363,10 @@
   .prompt-lab__paper { grid-template-columns: 1.45rem minmax(0, 1fr); }
   .prompt-lab textarea { min-block-size: 218px; padding: .8rem .75rem; }
   .prompt-lab__diff { max-block-size: min(70vh, 520px); }
+}
+
+@media (max-width: 480px) {
+  .prompt-lab__model-comparison { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {

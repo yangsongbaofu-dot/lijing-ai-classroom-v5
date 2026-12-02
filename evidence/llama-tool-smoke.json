@@ -1,0 +1,100 @@
+{
+  "status": 200,
+  "elapsed_ms": 437,
+  "request": {
+    "model": "Qwen3-1.7B",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是社区活动助理。用户询问活动事实时，先调用工具查证。"
+      },
+      {
+        "role": "user",
+        "content": "共享修理日的场地确认了吗？请查询 source_fact 工具，字段 location。/no_think"
+      }
+    ],
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "source_fact",
+          "description": "查询共享修理日已知事实",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string",
+                "enum": [
+                  "location",
+                  "time",
+                  "capacity"
+                ]
+              }
+            },
+            "required": [
+              "field"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ],
+    "tool_choice": {
+      "type": "function",
+      "function": {
+        "name": "source_fact"
+      }
+    },
+    "temperature": 0,
+    "max_tokens": 120,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    }
+  },
+  "response": {
+    "choices": [
+      {
+        "finish_reason": "tool_calls",
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "type": "function",
+              "function": {
+                "name": "source_fact",
+                "arguments": "{\"field\": \"location\"}"
+              },
+              "id": "kvWFEbCdfnw29jzB9RmS9y1R0HLuOdJs"
+            }
+          ]
+        }
+      }
+    ],
+    "created": 1796200215,
+    "model": "Qwen3-1.7B",
+    "system_fingerprint": "b12921-08dc1cea9",
+    "object": "chat.completion",
+    "usage": {
+      "completion_tokens": 20,
+      "prompt_tokens": 210,
+      "total_tokens": 230,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      }
+    },
+    "id": "chatcmpl-71hjgWJ8YpVyrsuPrAgce7nqOqVZZ0If",
+    "timings": {
+      "cache_n": 0,
+      "prompt_n": 210,
+      "prompt_ms": 132.848,
+      "prompt_per_token_ms": 0.6326095238095238,
+      "prompt_per_second": 1580.753944357461,
+      "predicted_n": 20,
+      "predicted_ms": 214.318,
+      "predicted_per_token_ms": 11.279894736842106,
+      "predicted_per_second": 88.65330956802508
+    }
+  }
+}

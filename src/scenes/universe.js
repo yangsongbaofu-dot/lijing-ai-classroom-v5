@@ -1,36 +1,37 @@
 import * as THREE from 'three';
+import { createTimeline } from 'animejs/timeline';
 
 const points = {
   task: {
-    title: '任务要求', kind: '输入', tone: 'blue', xyz: [-6.25, 0.3, 1.2],
+    title: '任务要求', kind: '输入', tone: 'blue', xyz: [-6.38, -0.12, 0.40],
     description: '把实际要完成的交付物和手头已确认的条件列清楚，模型才有依据起草。',
     example: '共享修理日招募稿。周六 14:00–15:30，面向 40 名居民，只接衣物与小型非电器。',
     check: '已知事实写进输入，场地一栏明确写「待确认」。',
     flat: [15, 56], label: 'bottom',
   },
   model: {
-    title: '语言模型', kind: '生成与整理', tone: 'mint', xyz: [-0.6, 1.28, 0.2],
+    title: '语言模型', kind: '生成与整理', tone: 'mint', xyz: [-1.15, 0.58, 0.32],
     description: '读懂文字要求并生成下一段内容。能起草、摘要和整理，但输出仍需核查。',
     example: '把活动事实改写为居民微信群招募短帖。',
     check: '逐项回看原始事实。流畅的文案也可能把未知信息写成事实。',
     flat: [45, 49], label: 'bottom',
   },
   source: {
-    title: '公开来源', kind: '检索工具', tone: 'blue', xyz: [3.65, 0.45, -3.35],
+    title: '公开来源', kind: '检索工具', tone: 'blue', xyz: [2.60, 0.23, -3.02],
     description: '通过搜索找到可以打开、可以追溯的外部线索。',
     example: '查询街道公开通知，记录活动室公告的链接、日期和适用时段。',
     check: '公告只证明页面所写的内容。空闲和可借用要请场地负责人确认。',
     flat: [73, 15], label: 'top',
   },
   sheet: {
-    title: '结构化表格', kind: '整理工具', tone: 'blue', xyz: [2.75, 0.08, 4.1],
+    title: '结构化表格', kind: '整理工具', tone: 'blue', xyz: [2.63, -0.05, 3.28],
     description: '把同类信息固定到各列，再用筛选和公式查空岗、时间冲突。',
     example: '用「时段｜岗位｜志愿者代号｜检查结果」登记 4 名志愿者。',
     check: '每个岗位都有负责人，同一个人同一时段只有一个岗位。',
     flat: [69, 83], label: 'bottom',
   },
   person: {
-    title: '人工确认', kind: '责任与发布', tone: 'amber', xyz: [6.95, 0.22, 0.8],
+    title: '人工确认', kind: '责任与发布', tone: 'amber', xyz: [6.58, 0.06, 0.38],
     description: '由有权限的人核实真实状态，决定草稿能否发布。',
     example: '活动负责人向场地管理方确认并记录日期，再补齐群公告。',
     check: '能指出确认人、确认时间和待解决事项，才进入发布环节。',
@@ -40,7 +41,7 @@ const points = {
 
 const tasks = {
   draft: {
-    name: '起草招募', path: ['task', 'model', 'person'],
+    id: 'draft', name: '起草招募', path: ['task', 'model', 'person'],
     heading: '先让模型写一份草稿。',
     reason: '时间、人数和活动范围已经给定，语言模型能把这些事实改写成居民容易读懂的文字。',
     example: '请为共享修理日写一则微信群招募帖。场地用「待确认」，只接衣物与小型非电器。',
@@ -48,15 +49,15 @@ const tasks = {
     check: '回对时间、名额、接收范围和场地状态，发布前由负责人确认。',
   },
   verify: {
-    name: '核实场地', path: ['task', 'model', 'source', 'person'],
-    heading: '查到的是线索，确认才是结论。',
+    id: 'verify', name: '核实场地', path: ['task', 'model', 'source', 'person'],
+    heading: '场地要向管理方确认。',
     reason: '场地状态属于会变化的外部事实。模型可以拟搜索词，检索工具提供出处，管理方确认当日是否可借。',
     example: '找街道活动室的公开公告，记录链接和日期，请管理方确认周六 14:00–15:30 的场地。',
     mistake: '把过往活动公告当成这次场地已预约的凭证。',
     check: '有明确的负责人答复和确认时间。证据缺失时保留「待确认」。',
   },
   roster: {
-    name: '整理排班', path: ['task', 'model', 'sheet', 'person'],
+    id: 'roster', name: '整理排班', path: ['task', 'model', 'sheet', 'person'],
     heading: '把排班放进可检查的表。',
     reason: '人、时段、岗位需要逐行比较。用模型提出安排，再用表格检出缺岗和重叠。',
     example: '让 4 名志愿者使用代号，依次填写时段、岗位和负责人。',
@@ -119,175 +120,195 @@ function lineBetween(a, b, material) {
   return new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, b]), material);
 }
 
-function ring(radius, color, options = {}) {
-  const { start = 0, length = Math.PI * 2, y = 0, opacity = 1 } = options;
-  const vertices = [];
-  const steps = Math.ceil(length * 20);
-  for (let i = 0; i <= steps; i += 1) {
-    const angle = start + i / steps * length;
-    vertices.push(new THREE.Vector3(Math.cos(angle) * radius, y, Math.sin(angle) * radius));
-  }
-  const geometry = new THREE.BufferGeometry().setFromPoints(vertices);
-  return new THREE.Line(geometry, new THREE.LineBasicMaterial({
-    color, opacity, transparent: opacity < 1,
-  }));
+function plate(width, height, depth, bevel = 0.15) {
+  const halfWidth = width / 2;
+  const halfDepth = depth / 2;
+  const shape = new THREE.Shape();
+  shape.moveTo(-halfWidth + bevel, -halfDepth);
+  shape.lineTo(halfWidth - bevel, -halfDepth);
+  shape.lineTo(halfWidth, -halfDepth + bevel);
+  shape.lineTo(halfWidth, halfDepth - bevel);
+  shape.lineTo(halfWidth - bevel, halfDepth);
+  shape.lineTo(-halfWidth + bevel, halfDepth);
+  shape.lineTo(-halfWidth, halfDepth - bevel);
+  shape.lineTo(-halfWidth, -halfDepth + bevel);
+  shape.closePath();
+  return new THREE.ExtrudeGeometry(shape, { depth: height, bevelEnabled: false }).rotateX(-Math.PI / 2);
 }
 
 function addGround(scene) {
   const ground = new THREE.Group();
-  const grid = new THREE.GridHelper(19, 26, 0x3d646b, 0x28464e);
-  grid.scale.z = 0.53;
-  grid.position.y = -1.47;
-  grid.material.transparent = true;
-  grid.material.opacity = 0.38;
-  ground.add(grid);
-
-  const rings = [[2.55, 0x386b6c], [4.45, 0x315a62], [6.6, 0x31535e], [8.6, 0x486972]];
-  for (const [radius, color] of rings) {
-    const guide = ring(radius, color, { y: -1.42, opacity: 0.74 });
-    guide.scale.z = 0.59;
-    ground.add(guide);
+  const mat = (color, roughness = 0.72) => new THREE.MeshStandardMaterial({ color, roughness, metalness: 0.15 });
+  const block = (geometry, material, x, y, z) => {
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.position.set(x, y, z);
+    mesh.receiveShadow = true;
+    ground.add(mesh);
+  };
+  block(plate(17.4, 0.48, 11.1, 1.05), mat(0x153541), 0, -2.02, 0);
+  block(plate(17.24, 0.1, 10.94, 1), mat(0x647c78), 0, -1.57, 0);
+  block(plate(16.84, 0.08, 10.55, 0.9), mat(0x294955), 0, -1.47, 0);
+  const screw = new THREE.CylinderGeometry(0.10, 0.10, 0.025, 12);
+  const screwMaterial = mat(0xa8b8ab, 0.32);
+  for (const x of [-7.97, 7.97]) {
+    for (const z of [-4.8, 4.8]) block(screw, screwMaterial, x, -1.37, z);
   }
 
-  const tickMaterial = new THREE.LineBasicMaterial({ color: 0x4d7078 });
-  const longTick = new THREE.LineBasicMaterial({ color: 0x72969b });
-  for (let tick = 0; tick < 64; tick += 1) {
-    const angle = tick * Math.PI / 32;
-    const long = tick % 8 === 0;
-    const inner = long ? 8.25 : 8.43;
-    const outer = long ? 8.85 : 8.66;
-    const start = new THREE.Vector3(Math.cos(angle) * inner, -1.41, Math.sin(angle) * inner * 0.59);
-    const end = new THREE.Vector3(Math.cos(angle) * outer, -1.41, Math.sin(angle) * outer * 0.59);
-    ground.add(lineBetween(start, end, long ? longTick : tickMaterial));
+  // The markings divide the tabletop into input, processing and handoff zones.
+  const markings = new THREE.LineBasicMaterial({ color: 0x89a8a3, transparent: true, opacity: 0.23 });
+  for (const x of [-3.58, 1.89, 5.12]) {
+    ground.add(lineBetween(new THREE.Vector3(x, -1.382, -4.96), new THREE.Vector3(x, -1.382, 4.96), markings));
+  }
+  for (let i = -30; i <= 30; i += 1) {
+    const x = i * 0.25;
+    const tick = i % 4 === 0 ? 0.23 : 0.10;
+    ground.add(lineBetween(new THREE.Vector3(x, -1.381, 5.05), new THREE.Vector3(x, -1.381, 5.05 - tick), markings));
   }
   scene.add(ground);
 }
 
 function createNode(key, data) {
+  const { light, shade } = colors[data.tone];
   const group = new THREE.Group();
   const art = new THREE.Group();
-  const palette = colors[data.tone];
-  const body = new THREE.MeshStandardMaterial({
-    color: palette.shade, metalness: 0.36, roughness: 0.36, emissive: palette.shade, emissiveIntensity: 0.2,
+  const material = (color, roughness = 0.64, metalness = 0.15) => new THREE.MeshStandardMaterial({
+    color, roughness, metalness, emissive: color, emissiveIntensity: 0.07,
   });
-  const bright = new THREE.MeshStandardMaterial({
-    color: palette.light, metalness: 0.28, roughness: 0.32, emissive: palette.light, emissiveIntensity: 0.15,
-  });
-  const outline = new THREE.LineBasicMaterial({ color: palette.light, transparent: true, opacity: 0.76 });
-  const baseMat = new THREE.MeshStandardMaterial({ color: 0x233e49, metalness: 0.5, roughness: 0.54 });
+  const body = material(shade);
+  const bright = material(light, 0.42);
+  const dark = material(0x18323d, 0.52, 0.32);
+  const paper = material(0xf5f1e7, 0.92, 0);
+  const ink = material(0x53747a);
+  const outline = new THREE.LineBasicMaterial({ color: light, transparent: true, opacity: 0.63 });
   group.position.set(...data.xyz);
   group.add(art);
-
-  const mesh = (geometry, material = body, x = 0, y = 0, z = 0, wire = false) => {
-    const object = new THREE.Mesh(geometry, material);
+  const mesh = (geometry, mat, x, y, z, edged = false) => {
+    const object = new THREE.Mesh(geometry, mat);
     object.position.set(x, y, z);
-    if (wire) object.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 22), outline));
+    object.castShadow = true;
+    object.receiveShadow = true;
+    if (edged) object.add(new THREE.LineSegments(new THREE.EdgesGeometry(geometry, 28), outline));
     art.add(object);
     return object;
   };
+  const box = (w, h, d, mat, x, y, z, edged = false) => mesh(new THREE.BoxGeometry(w, h, d), mat, x, y, z, edged);
+  const floor = -1.38 - group.position.y;
+  const isModel = key === 'model';
+  const padWidth = isModel ? 3.38 : 2.48;
+  const padDepth = isModel ? 2.6 : 2.15;
+  const pad = mesh(plate(padWidth, 0.13, padDepth, 0.30), dark, 0, floor, 0, true);
+  group.attach(pad);
+  const halo = mesh(plate(padWidth + 0.14, 0.025, padDepth + 0.14, 0.35),
+    new THREE.MeshBasicMaterial({ color: light, transparent: true, opacity: 0.4 }),
+    0, floor, 0);
+  halo.castShadow = false;
+  group.attach(halo);
 
-  const footRadius = key === 'model' ? 1.93 : 0.81;
-  const floor = -1.36 - group.position.y;
-  mesh(new THREE.CylinderGeometry(footRadius, footRadius * 1.04, 0.07, 48), baseMat, 0, floor, 0);
-  const halo = ring(footRadius * 1.12, palette.light, { y: floor + 0.04, opacity: 0.44 });
-  group.add(halo);
-  group.add(lineBetween(
-    new THREE.Vector3(0, floor + 0.08, 0),
-    new THREE.Vector3(0, -0.45, 0),
-    new THREE.LineBasicMaterial({ color: palette.light, transparent: true, opacity: 0.34 }),
-  ));
-  for (const child of [...art.children]) {
-    if (child.position.y <= floor + 0.02) group.attach(child);
-  }
-
-  if (key === 'model') {
-    mesh(new THREE.IcosahedronGeometry(1.27, 0), body, 0, 0, 0, true);
-    mesh(new THREE.IcosahedronGeometry(0.65, 0), bright, 0, 0, 0, true);
-    const cage = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.55, 0)), outline);
-    cage.rotation.set(0.17, 0.32, 0.23);
-    art.add(cage);
-    for (const [radius, angle, color] of [[1.82, -0.28, 0xa5e3c9], [1.99, 0.57, 0x729bab]]) {
-      const orbit = ring(radius, color, { start: 0.28, length: Math.PI * 1.69, opacity: 0.85 });
-      orbit.rotation.z = angle;
-      art.add(orbit);
+  if (isModel) {
+    mesh(plate(2.72, 0.65, 1.81, 0.24), dark, 0, -1.78, 0, true);
+    mesh(plate(2.43, 0.91, 1.64, 0.18), body, 0, -1.17, 0, true);
+    mesh(plate(2.10, 0.19, 1.39, 0.15), bright, 0, -0.24, 0, true);
+    for (let i = -3; i <= 3; i += 1) {
+      box(0.105, 0.036, 0.70, dark, i * 0.19, -0.027, -0.26);
     }
-    art.rotateY(0.32);
-  } else if (key === 'task') {
-    const document = new THREE.Group();
-    document.rotation.set(-0.15, -0.35, -0.08);
-    art.add(document);
-    const shapes = [
-      [1.02, 1.16, 0.18, 0, 0.01, -0.1, body],
-      [0.93, 1.13, 0.1, 0.15, 0.08, -0.27, body],
-      [0.51, 0.052, 0.023, -0.11, 0.29, 0.004, bright],
-      [0.64, 0.045, 0.023, -0.05, 0.08, 0.004, bright],
-      [0.42, 0.045, 0.023, -0.16, -0.11, 0.004, bright],
-    ];
-    for (const [w, h, depth, x, y, z, material] of shapes) {
-      const shape = mesh(new THREE.BoxGeometry(w, h, depth), material, x, y, z, depth > 0.09);
-      document.add(shape);
+    box(1.42, 0.44, 0.068, dark, -0.16, -0.56, 0.85);
+    box(0.88, 0.10, 0.077, bright, -0.27, -0.49, 0.89);
+    box(0.55, 0.06, 0.076, bright, -0.44, -0.64, 0.89);
+    for (let i = 0; i < 3; i += 1) {
+      mesh(new THREE.SphereGeometry(0.061, 12, 8), i === 2 ? paper : bright, 0.69 + i * 0.22, -0.53, 0.85);
     }
-  } else if (key === 'source') {
-    mesh(new THREE.IcosahedronGeometry(0.58, 1), body);
-    const latitude = ring(0.66, palette.light, { opacity: 0.9 });
-    art.add(latitude);
-    for (const angle of [0.4, 1.65, 2.65]) {
-      const meridian = ring(0.665, palette.light, { opacity: 0.79 });
-      meridian.rotation.set(Math.PI / 2, angle, 0, 'YXZ');
-      art.add(meridian);
-    }
-    art.rotation.z = 0.31;
-  } else if (key === 'sheet') {
-    mesh(new THREE.BoxGeometry(1.37, 0.14, 1.1), body, 0, 0, 0, true);
-    for (let row = 0; row < 3; row += 1) {
-      for (let col = 0; col < 3; col += 1) {
-        const height = 0.1 + ((col + row * 2) % 4) * 0.095;
-        mesh(new THREE.BoxGeometry(0.29, height, 0.24), col === 0 ? bright : body,
-          (col - 1) * 0.38, height / 2 + 0.06, (row - 1) * 0.32, true);
+    for (const sign of [-1, 1]) {
+      for (let i = -2; i <= 2; i += 1) {
+        box(0.29, 0.10, 0.11, bright, sign * 1.23, -1.24, i * 0.22 + 0.02);
       }
     }
-    art.rotation.set(0.17, -0.32, 0.12);
+  } else if (key === 'task') {
+    const clipboard = new THREE.Group();
+    clipboard.position.y = -0.45;
+    clipboard.rotation.set(-0.28, -0.17, 0.10);
+    art.add(clipboard);
+    clipboard.add(box(1.42, 1.69, 0.18, body, 0, 0.045, 0, true));
+    clipboard.add(box(1.21, 1.44, 0.06, paper, 0, -0.02, 0.12));
+    clipboard.add(box(0.53, 0.21, 0.17, bright, 0, 0.72, 0.15, true));
+    clipboard.add(box(0.72, 0.065, 0.02, ink, -0.12, 0.40, 0.16));
+    for (let i = 0; i < 4; i += 1) {
+      clipboard.add(box(i % 2 ? 0.74 : 0.91, 0.05, 0.02, ink, -0.08, 0.15 - i * 0.18, 0.16));
+    }
+    box(1.59, 0.14, 0.72, dark, 0, floor + 0.16, 0, true);
+  } else if (key === 'source') {
+    for (const x of [-0.68, 0.68]) box(0.12, 1.64, 0.13, dark, x, -0.98, -0.2);
+    box(1.76, 1.23, 0.18, body, 0, -0.19, -0.20, true);
+    box(1.53, 1.01, 0.09, dark, 0, -0.19, -0.065);
+    for (const [x, y, tilt] of [[-0.37, -0.19, 0.12], [0.36, -0.12, -0.10]]) {
+      const posting = new THREE.Group();
+      posting.position.set(x, y, 0.018);
+      posting.rotation.z = tilt;
+      art.add(posting);
+      posting.add(box(0.56, 0.72, 0.04, paper, 0, 0, 0));
+      posting.add(box(0.43, 0.06, 0.02, ink, 0, 0.15, 0.03));
+      for (let i = 0; i < 3; i += 1) posting.add(box(0.38, 0.035, 0.02, ink, 0, 0.02 - i * 0.09, 0.031));
+      posting.add(mesh(new THREE.SphereGeometry(0.052, 10, 7), bright, 0, 0.29, 0.035));
+    }
+  } else if (key === 'sheet') {
+    const tray = new THREE.Group();
+    tray.rotation.y = -0.18;
+    art.add(tray);
+    tray.add(box(1.88, 0.14, 1.51, body, 0, -0.42, 0, true));
+    tray.add(box(1.65, 0.05, 1.28, paper, 0, -0.33, 0));
+    for (let i = -1; i <= 1; i += 1) {
+      tray.add(box(0.034, 0.019, 1.28, ink, i * 0.40 + 0.20, -0.296, 0));
+      tray.add(box(1.65, 0.019, 0.035, ink, 0, -0.298, i * 0.30));
+    }
+    for (const [x, z] of [[-0.54, -0.46], [-0.14, -0.15], [-0.54, 0.45], [0.25, -0.45], [0.63, 0.45]]) {
+      tray.add(box(0.27, 0.16, 0.17, bright, x, -0.27, z, true));
+    }
+    for (const x of [-0.70, 0.70]) box(0.14, 0.9, 0.19, dark, x, floor + 0.52, 0);
   } else {
-    const seal = mesh(new THREE.CylinderGeometry(0.61, 0.61, 0.29, 8), body, 0, 0.03, 0, true);
-    seal.rotation.x = Math.PI / 2;
-    const check = [
-      new THREE.Vector3(-0.28, 0, 0.17),
-      new THREE.Vector3(-0.07, -0.19, 0.17),
-      new THREE.Vector3(0.3, 0.24, 0.17),
+    mesh(new THREE.CylinderGeometry(0.78, 0.81, 0.18, 12), dark, 0, floor + 0.21, 0, true);
+    mesh(new THREE.CylinderGeometry(0.68, 0.78, 0.24, 12), body, 0, -0.68, 0, true);
+    mesh(new THREE.CylinderGeometry(0.24, 0.30, 0.68, 18), body, 0, -0.25, 0);
+    mesh(new THREE.SphereGeometry(0.38, 20, 12), bright, 0, 0.13, 0);
+    const checkPoints = [
+      new THREE.Vector3(-0.29, -0.69, 0.74),
+      new THREE.Vector3(-0.08, -0.76, 0.76),
+      new THREE.Vector3(0.31, -0.54, 0.72),
     ];
-    const path = new THREE.CurvePath();
-    for (let i = 1; i < check.length; i += 1) path.add(new THREE.LineCurve3(check[i - 1], check[i]));
-    mesh(new THREE.TubeGeometry(path, 14, 0.046, 6, false), bright);
-    art.rotation.set(-0.12, 0.1, 0.09);
+    const check = new THREE.CurvePath();
+    for (let i = 1; i < checkPoints.length; i += 1) check.add(new THREE.LineCurve3(checkPoints[i - 1], checkPoints[i]));
+    mesh(new THREE.TubeGeometry(check, 16, 0.044, 8, false), paper, 0, 0, 0);
   }
 
   art.traverse(object => { object.userData.atlasNode = key; });
   return { group, art, halo, body, bright, outline };
 }
 
+const routeSegments = 44;
+const routeRadialSegments = 5;
+
 function createRoute(from, to) {
   const start = new THREE.Vector3(...points[from].xyz);
   const end = new THREE.Vector3(...points[to].xyz);
-  const arc = (from === 'model' && to === 'person') ? -1.9 : 0.75;
-  const mid = start.clone().lerp(end, 0.5);
-  mid.y += arc;
-  if (from === 'model' && to === 'source') mid.z -= 0.33;
-  const path = new THREE.QuadraticBezierCurve3(start, mid, end);
-  const geometry = new THREE.BufferGeometry().setFromPoints(path.getPoints(80));
-  const line = new THREE.Line(geometry, new THREE.LineBasicMaterial({
-    color: 0x507486, transparent: true, opacity: 0.34,
-  }));
-  const ribbon = new THREE.Mesh(
-    new THREE.TubeGeometry(path, 48, 0.022, 5, false),
-    new THREE.MeshBasicMaterial({ color: 0x9eeccf, transparent: true, opacity: 0.74 }),
-  );
-  const signal = new THREE.Mesh(
-    new THREE.SphereGeometry(0.075, 10, 7),
-    new THREE.MeshBasicMaterial({ color: to === 'person' ? 0xffcf8d : 0xd2ffeb }),
-  );
+  start.y = end.y = -1.19;
+  const bend = from === 'model' && to === 'person' ? 0.8 : 0.35;
+  const near = start.clone().lerp(end, 0.30);
+  const far = start.clone().lerp(end, 0.74);
+  near.y += 0.85;
+  far.y += 0.65;
+  near.z += bend;
+  far.z += bend;
+  const path = new THREE.CubicBezierCurve3(start, near, far, end);
+  const line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(path.getPoints(60)),
+    new THREE.LineBasicMaterial({ color: 0x82a29e, transparent: true, opacity: 0.37 }));
+  const ribbon = new THREE.Mesh(new THREE.TubeGeometry(path, routeSegments, 0.034, routeRadialSegments, false),
+    new THREE.MeshBasicMaterial({ color: to === 'person' ? 0xffd394 : 0xb4f4df, transparent: true, opacity: 0.90 }));
+  const signal = new THREE.Group();
+  const signalMaterial = new THREE.MeshBasicMaterial({ color: to === 'person' ? 0xffd394 : 0xdfffee });
+  for (const radius of [0.112, 0.074, 0.043]) {
+    signal.add(new THREE.Mesh(new THREE.SphereGeometry(radius, 10, 8), signalMaterial));
+  }
   ribbon.visible = false;
   signal.visible = false;
-  return { from, to, path, line, ribbon, signal, active: false, changedAt: 0 };
+  return { from, to, path, line, ribbon, signal, progress: { value: 0 } };
 }
 
 function mountMap(stage, labels, selectNode, fallback, reduced) {
@@ -302,20 +323,31 @@ function mountMap(stage, labels, selectNode, fallback, reduced) {
     return null;
   }
 
-  renderer.setClearColor(0x132934, 0);
-  renderer.setPixelRatio(Math.min(1.75, window.devicePixelRatio || 1));
+
+  renderer.setClearColor(0x112934, 0);
+  renderer.setPixelRatio(Math.min(1.6, window.devicePixelRatio || 1));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.07;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   const scene = new THREE.Scene();
-  const camera = new THREE.OrthographicCamera(-9, 9, 4.5, -4.5, 0.1, 80);
-  const cameraTarget = new THREE.Vector3(0.2, -0.06, 0);
-  const defaultView = { yaw: 0.085, pitch: 0.46, zoom: 1 };
-  const wanted = { ...defaultView };
-  const current = { ...defaultView };
-  const tint = new THREE.HemisphereLight(0xbfddeb, 0x284553, 2.24);
-  const key = new THREE.DirectionalLight(0xe1fff6, 2.65);
-  const fill = new THREE.DirectionalLight(0xa4c9ff, 1.1);
-  key.position.set(-4, 8, 6);
-  fill.position.set(7, 3, -5);
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
+  const overview = { yaw: -0.15, pitch: 0.70, zoom: 1, targetX: 0, targetZ: 0 };
+  const current = { ...overview };
+  const cameraTarget = new THREE.Vector3();
+  const tint = new THREE.HemisphereLight(0xd8ebe7, 0x344a56, 2.05);
+  const key = new THREE.DirectionalLight(0xfff3d8, 2.28);
+  const fill = new THREE.DirectionalLight(0xb3dcff, 0.95);
+  key.position.set(-5, 12, 8);
+  fill.position.set(9, 6, -6);
+  key.castShadow = true;
+  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.camera.left = -11;
+  key.shadow.camera.right = 11;
+  key.shadow.camera.top = 10;
+  key.shadow.camera.bottom = -10;
+  key.shadow.normalBias = 0.045;
   scene.add(tint, key, fill);
   addGround(scene);
 
@@ -333,126 +365,185 @@ function mountMap(stage, labels, selectNode, fallback, reduced) {
   let width = 0;
   let height = 0;
   let task;
-  let frameId;
-  let idle = true;
+  let selection;
+  let routeTimeline;
+  let cameraTimeline;
+  let destination = overview;
+  let capture;
+  let renderFrame;
   const vector = new THREE.Vector3();
   const pointer = new THREE.Vector2();
   const ray = new THREE.Raycaster();
-  let capture;
+  canvas.dataset.atlasProjection = 'perspective';
 
   function resize() {
     width = viewport.clientWidth;
     height = viewport.clientHeight;
     if (!width || !height) return;
-    const halfWidth = 9.6;
-    const halfHeight = Math.max(3.85, halfWidth * height / width);
-    camera.left = -halfHeight * width / height;
-    camera.right = halfHeight * width / height;
-    camera.top = halfHeight;
-    camera.bottom = -halfHeight;
+    camera.aspect = width / height;
     renderer.setSize(width, height, false);
-    if (reduced.matches || idle) render(performance.now());
+    render();
   }
 
   function updateCamera() {
-    const ratio = reduced.matches ? 1 : 0.145;
-    current.yaw += (wanted.yaw - current.yaw) * ratio;
-    current.pitch += (wanted.pitch - current.pitch) * ratio;
-    current.zoom += (wanted.zoom - current.zoom) * ratio;
+    // Pull back in portrait so the same instructional route stays in frame.
+    const fit = camera.aspect < 1.45 ? 28 : 25.3;
+    const distance = Math.max(19.7, fit / Math.max(0.74, camera.aspect)) / current.zoom;
+    cameraTarget.set(current.targetX, -1.85, current.targetZ);
     camera.position.set(
-      25 * Math.sin(current.yaw) * Math.cos(current.pitch),
-      25 * Math.sin(current.pitch),
-      25 * Math.cos(current.yaw) * Math.cos(current.pitch),
+      distance * Math.sin(current.yaw) * Math.cos(current.pitch),
+      distance * Math.sin(current.pitch),
+      distance * Math.cos(current.yaw) * Math.cos(current.pitch),
     ).add(cameraTarget);
     camera.lookAt(cameraTarget);
-    camera.zoom = current.zoom;
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
-    canvas.dataset.atlasCamera = [current.yaw, current.pitch, current.zoom].map(number => number.toFixed(3)).join('/');
+    canvas.dataset.atlasCamera = [current.yaw, current.pitch, current.zoom].map(value => value.toFixed(3)).join('/');
   }
 
   function placeLabels() {
+    const offsets = { task: -0.92, model: -0.66, source: 0.66, sheet: -0.58, person: -0.90 };
     for (const [id, label] of labels) {
-      const data = points[id];
       vector.copy(nodes[id].group.position);
-      vector.y += data.label === 'top' ? 0.9 : (id === 'model' ? -1.49 : -0.75);
+      vector.y += offsets[id];
+      if (id === 'model') vector.z += 1.07;
+      if (id === 'sheet') vector.z += 0.82;
       vector.project(camera);
-      const x = Math.max(47, Math.min(width - 47, (vector.x + 1) * width / 2));
-      const y = Math.max(30, Math.min(height - 37, (1 - vector.y) * height / 2));
-      label.style.setProperty('--atlas-x', `${x}px`);
-      label.style.setProperty('--atlas-y', `${y}px`);
+      const margin = label.offsetWidth / 2 + 5;
+      const x = THREE.MathUtils.clamp((vector.x + 1) * width / 2, margin, width - margin);
+      const y = THREE.MathUtils.clamp((1 - vector.y) * height / 2, 29, height - 37);
+      label.style.setProperty('--atlas-x', x + 'px');
+      label.style.setProperty('--atlas-y', y + 'px');
     }
   }
 
-  function render(now) {
+  function render() {
     if (!width || !height) return;
     updateCamera();
-    for (const route of routes) {
-      if (!route.active) continue;
-      const elapsed = now - route.changedAt;
-      const travelDuration = 540;
-      const routeDuration = travelDuration * (task.path.length - 1);
-      const delay = task.path.indexOf(route.from) * travelDuration;
-      const entry = Math.max(0, Math.min(1, (elapsed - delay) / travelDuration));
-      route.ribbon.material.opacity = reduced.matches ? 0.78 : entry * 0.84;
-      const progress = ((elapsed % (routeDuration + 2950)) - delay) / travelDuration;
-      route.signal.visible = !reduced.matches && progress >= 0 && progress < 1;
-      if (route.signal.visible) route.path.getPointAt(progress, route.signal.position);
-    }
-    const core = nodes.model.art;
-    core.rotation.y = reduced.matches ? 0.32 : 0.32 + Math.sin(now / 3600) * 0.18;
     renderer.render(scene, camera);
     placeLabels();
   }
 
-  function animate(now) {
-    if (!idle && !reduced.matches) render(now);
-    frameId = requestAnimationFrame(animate);
+  function scheduleRender() {
+    if (renderFrame !== undefined) return;
+    renderFrame = requestAnimationFrame(() => {
+      renderFrame = undefined;
+      render();
+    });
   }
 
-  function navigate() {
-    if (reduced.matches || idle) render(performance.now());
+  function setView(view, animated = true) {
+    cameraTimeline?.cancel();
+    cameraTimeline = undefined;
+    destination = { ...current, ...view };
+    if (!animated || reduced.matches) {
+      Object.assign(current, view);
+      render();
+      return;
+    }
+    cameraTimeline = createTimeline({ autoplay: false, onUpdate: scheduleRender });
+    cameraTimeline.add(current, { ...view, duration: 680, ease: 'inOutSine' }).play();
+  }
+
+  function taskView() {
+    if (viewport.clientWidth < 590) return overview;
+    const shifts = {
+      draft: { yaw: -0.15, targetX: -0.07 },
+      verify: { yaw: 0.14, pitch: 0.66, targetX: 0.34, targetZ: -0.38 },
+      roster: { yaw: -0.18, pitch: 0.77, targetX: 0.44, targetZ: 0.39 },
+    };
+    return { ...overview, ...shifts[task.id] };
+  }
+
+  function showRouteProgress() {
+    for (const route of routes) {
+      const progress = route.progress.value;
+      const indicesPerSegment = routeRadialSegments * 6;
+      route.ribbon.geometry.setDrawRange(0, Math.ceil(progress * routeSegments) * indicesPerSegment);
+      route.signal.visible = route.ribbon.visible && progress > 0 && progress < 1;
+      if (!route.signal.visible) continue;
+      route.signal.children.forEach((particle, index) => {
+        route.path.getPointAt(Math.max(0, progress - index * 0.07), particle.position);
+      });
+    }
+    scheduleRender();
+  }
+
+  function playRoute() {
+    routeTimeline?.cancel();
+    routeTimeline = undefined;
+    const activeRoutes = routes.filter(route => route.ribbon.visible);
+    const settle = () => {
+      for (const route of activeRoutes) route.progress.value = 1;
+      stage.dataset.atlasMotion = 'settled';
+      showRouteProgress();
+    };
+    if (reduced.matches || !activeRoutes.length) {
+      settle();
+      return;
+    }
+    for (const route of activeRoutes) route.progress.value = 0;
+    stage.dataset.atlasMotion = 'playing';
+    showRouteProgress();
+    routeTimeline = createTimeline({ autoplay: false, onUpdate: showRouteProgress, onComplete: settle });
+    for (const route of activeRoutes) {
+      const offset = task.path.indexOf(route.from) * 370;
+      routeTimeline.add(route.progress, { value: 1, duration: 510, ease: 'outSine' }, offset);
+    }
+    routeTimeline.play();
   }
 
   function zoom(direction) {
-    wanted.zoom = Math.min(1.56, Math.max(0.73, wanted.zoom * direction));
-    navigate();
+    setView({ zoom: THREE.MathUtils.clamp(current.zoom * direction, 0.78, 1.42) }, false);
   }
 
   function reset() {
-    Object.assign(wanted, defaultView);
-    navigate();
+    setView(overview);
   }
 
   function move(dx, dy) {
-    wanted.yaw = THREE.MathUtils.clamp(wanted.yaw - dx * 0.006, -0.72, 0.72);
-    wanted.pitch = THREE.MathUtils.clamp(wanted.pitch + dy * 0.005, 0.18, 1.03);
-    navigate();
+    setView({
+      yaw: THREE.MathUtils.clamp(current.yaw - dx * 0.0058, -0.60, 0.61),
+      pitch: THREE.MathUtils.clamp(current.pitch + dy * 0.0048, 0.34, 1.09),
+    }, false);
   }
 
-  function update(activeTask, selection) {
+  function update(activeTask, selectedNode) {
     const changed = task !== activeTask;
+    const focusChanged = selection !== selectedNode;
     task = activeTask;
+    selection = selectedNode;
     for (const route of routes) {
-      route.active = routeIncludes(task, route.from, route.to);
-      route.ribbon.visible = route.active;
-      route.line.material.opacity = route.active ? 0.58 : 0.32;
-      route.signal.visible = false;
-      if (changed) route.changedAt = performance.now();
+      route.ribbon.visible = routeIncludes(task, route.from, route.to);
+      route.line.material.opacity = route.ribbon.visible ? 0.36 : 0.21;
+      if (!route.ribbon.visible) {
+        route.progress.value = 0;
+        route.signal.visible = false;
+      }
     }
     for (const [id, node] of Object.entries(nodes)) {
       const active = task.path.includes(id);
-      node.art.scale.setScalar(id === selection ? 1.19 : 1);
-      node.body.emissiveIntensity = active ? 0.22 : 0.04;
-      node.bright.emissiveIntensity = active ? 0.2 : 0.08;
-      node.outline.opacity = active ? 0.84 : 0.44;
-      node.halo.material.opacity = id === selection ? 0.89 : active ? 0.66 : 0.31;
+      node.art.scale.setScalar(id === selection ? 1.10 : 1);
+      node.body.emissiveIntensity = active ? 0.15 : 0.05;
+      node.bright.emissiveIntensity = active ? 0.22 : 0.08;
+      node.outline.opacity = active ? 0.62 : 0.34;
+      node.halo.material.opacity = id === selection ? 0.95 : active ? 0.75 : 0.26;
     }
-    if (reduced.matches || idle) render(performance.now());
+    if (changed || focusChanged) {
+      const view = { ...taskView() };
+      if (selection && viewport.clientWidth >= 590) {
+        view.targetX = THREE.MathUtils.clamp(points[selection].xyz[0] * 0.12, -0.76, 0.76);
+        view.zoom = 1.04;
+      }
+      setView(view);
+    }
+    if (changed) playRoute();
+    else render();
   }
 
   function startPointer(event) {
     if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    setView(current, false);
     capture = { x: event.clientX, y: event.clientY, moved: false, id: event.pointerId };
     canvas.setPointerCapture(event.pointerId);
   }
@@ -500,21 +591,25 @@ function mountMap(stage, labels, selectNode, fallback, reduced) {
   canvas.addEventListener('pointercancel', endPointer, { signal });
   canvas.addEventListener('keydown', keyControl, { signal });
   canvas.addEventListener('webglcontextlost', fallback, { signal, once: true });
-  reduced.addEventListener('change', navigate, { signal });
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) {
+      setView(destination, false);
+      playRoute();
+    }
+  }, { signal });
 
   const sizeObserver = new ResizeObserver(resize);
   sizeObserver.observe(viewport);
-  const intersection = new IntersectionObserver(entries => { idle = !entries[0].isIntersecting; });
-  intersection.observe(stage);
-  frameId = requestAnimationFrame(animate);
+  resize();
 
   return {
-    update, reset, zoom,
+    update, reset, zoom, playRoute,
     dispose() {
-      cancelAnimationFrame(frameId);
+      routeTimeline?.cancel();
+      cameraTimeline?.cancel();
+      if (renderFrame !== undefined) cancelAnimationFrame(renderFrame);
       listeners.abort();
       sizeObserver.disconnect();
-      intersection.disconnect();
       const disposed = new Set();
       scene.traverse(object => {
         for (const resource of [object.geometry, object.material]) {
@@ -554,7 +649,7 @@ export function mountUniverse(root) {
     <div class="universe__layout">
       <div class="universe__stage" data-atlas-mode="2d">
         <div class="universe__stage-header">
-          <span>工具关系图</span><span class="universe__mode">平面视图</span>
+          <span>共享修理日工作台</span><span class="universe__mode">平面视图</span>
         </div>
         <div class="universe__viewport">
           <canvas tabindex="0" aria-label="三维工具关系图，可用方向键旋转、加减键缩放、Home 键复位"></canvas>
@@ -562,9 +657,9 @@ export function mountUniverse(root) {
           <div class="universe__labels">${labelsMarkup}</div>
         </div>
         <div class="universe__controls">
-          <p class="universe__hint" aria-hidden="true">拖拽看空间关系 · 点击节点看职责</p>
+          <p class="universe__hint" aria-hidden="true">拖拽转动工作台，选节点查看职责</p>
           <div class="universe__camera-actions" role="group" aria-label="视角控制">
-            <button type="button" data-atlas-action="out" aria-label="缩小" title="缩小">−</button>
+            <button type="button" data-atlas-action="replay">重播路径</button><button type="button" data-atlas-action="out" aria-label="缩小" title="缩小">−</button>
             <button type="button" data-atlas-action="in" aria-label="放大" title="放大">+</button>
             <button type="button" data-atlas-action="reset">重置视角</button>
           </div>
@@ -623,6 +718,7 @@ export function mountUniverse(root) {
       selected = undefined;
       redraw();
     } else if (atlasNode) chooseNode(atlasNode);
+    else if (atlasAction === 'replay') map?.playRoute();
     else if (atlasAction === 'reset') map?.reset();
     else if (atlasAction === 'out') map?.zoom(1 / 1.12);
     else if (atlasAction === 'in') map?.zoom(1.12);
